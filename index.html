@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap">
 <style>
-/* Layout: fixed nav over a sticky 3D hero deck, full-bleed photo bands with glass cards, then a separate menu view (#menu) with an order slip drawer. */
+/* Layout: fixed nav over a sticky 3D hero deck with an information panel per slide; six pages (home, restaurant, accommodation, events, entertainment, specials), a menu-to-order view with an order slip, and a preview admin. */
 :root{
   --bg:#080808; --bg2:#121212; --gold:#D4AF37; --gold-hi:#F3E5AB; --gold-deep:#9c7a1c;
   --ink:#F4EFE3; --muted:#B7AF9C; --line:rgba(212,175,55,.28); --line-soft:rgba(212,175,55,.14);
@@ -39,12 +39,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top,0px);padding-left:var(--gutter-l);padding-right:var(--gutter-r);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.solid,[data-view="menu"] .nav{background:rgba(8,8,8,.86);backdrop-filter:blur(14px);border-color:var(--line-soft)}
+.nav.solid,html:not([data-view="home"]) .nav{background:rgba(8,8,8,.86);backdrop-filter:blur(14px);border-color:var(--line-soft)}
 .nav-in{max-width:1240px;margin:0 auto;height:var(--nav-h);display:flex;align-items:center;gap:20px}
 .brand{display:block;flex:none;line-height:0}
 .brand img{height:46px;width:auto}
-.links{display:none;gap:22px;margin-left:auto}
-.links a{font:400 .74rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:10px 0;border-bottom:1px solid transparent}
+.links{display:none;gap:18px;margin-left:auto}
+.links a{font:400 .68rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:10px 0;border-bottom:1px solid transparent}
 .links a:hover{color:var(--gold-hi);border-color:var(--gold)}
 .soc{display:none;gap:8px}
 .nav-cta{margin-left:auto}
@@ -58,30 +58,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mnav .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .mnav a.l{font:500 2rem/1.2 var(--display);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line-soft)}
 .mnav .row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-@media(min-width:1200px){.links{display:flex}.soc{display:flex}.nav-cta{margin-left:0}.burger{display:none}}
+@media(min-width:1280px){.links{display:flex}.nav-cta{margin-left:0}.burger{display:none}}
 @media(max-width:420px){.brand img{height:38px}.nav-in{gap:10px}.nav-cta{padding:0 14px;letter-spacing:.1em;font-size:.7rem}}
 
-/* hero 3D deck */
-.hero{position:relative;height:430vh}
+/* hero 3D deck: six slides, each with its own information panel */
+.hero{position:relative;height:640vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;background:#050505}
 .bd{position:absolute;inset:0;opacity:0;will-change:opacity}
 .bd img{width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.42) saturate(1.15);transform:scale(1.3)}
 .stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.65) 100%);pointer-events:none;z-index:1}
+.stage::before{content:"";position:absolute;z-index:4;pointer-events:none;left:0;top:0;bottom:0;width:62%;background:linear-gradient(90deg,rgba(5,5,5,.78),rgba(5,5,5,.35) 60%,transparent)}
 .deck{position:absolute;inset:0;transform-style:preserve-3d;z-index:2}
-.slide{position:absolute;left:50%;top:50%;margin:0;width:min(88vw,calc(56vh*var(--ar)));aspect-ratio:var(--ar);translate:-50% -50%;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.6);will-change:transform,opacity;background:#111}
+.slide{position:absolute;left:50%;top:50%;margin:0;width:min(52vw,calc(58vh*var(--ar)));aspect-ratio:var(--ar);translate:-50% -50%;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.6);will-change:transform,opacity;background:#111}
 .slide img{width:100%;height:100%;object-fit:cover}
-.hero-copy{position:absolute;z-index:5;left:max(var(--gutter-l),calc((100% - 1240px)/2 + 20px));right:var(--gutter-r);bottom:calc(max(12vh,24px) + 56px);max-width:480px;will-change:opacity,transform}
+.infos{position:absolute;z-index:5;display:grid;left:max(var(--gutter-l),calc((100% - 1240px)/2 + 20px));top:50%;translate:0 -50%;width:min(440px,calc(100% - var(--gutter-l) - var(--gutter-r)))}
+.info{grid-area:1/1;align-self:center;will-change:opacity,transform}
 .eyebrow{font:400 .72rem/1.4 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.hero-copy h1{font:500 clamp(2.4rem,4vw,4rem)/1.04 var(--display);margin:14px 0 18px;text-wrap:balance;color:var(--ink);text-shadow:0 2px 30px rgba(0,0,0,.6)}
-.hero-copy h1 em{font-style:italic;color:var(--gold-hi)}
-.hero-copy .lead{color:#d9d2bf;max-width:44ch;text-shadow:0 1px 14px rgba(0,0,0,.7)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.eyebrow .n{color:var(--gold-hi)}
+.info h1,.info h2{font:500 clamp(2.2rem,3.8vw,3.7rem)/1.04 var(--display);margin:14px 0 16px;text-wrap:balance;color:var(--ink);text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.info em{font-style:italic;color:var(--gold-hi)}
+.info .lead{color:#d9d2bf;max-width:42ch;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(8px);font-size:.82rem;color:var(--gold-hi)}
 .chip .ico{width:16px;height:16px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.cap{position:absolute;z-index:5;left:max(var(--gutter-l),calc((100% - 1240px)/2 + 20px));bottom:calc(env(safe-area-inset-bottom,0px) + 96px);opacity:0;max-width:min(420px,60vw);pointer-events:none}
-.cap h2{font:500 clamp(1.5rem,3vw,2.2rem)/1.1 var(--display);color:var(--gold-hi)}
-.cap p{color:#d9d2bf;font-size:.92rem;margin-top:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .dots{position:absolute;z-index:6;right:var(--gutter-r);top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:6px}
 .dot{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0}
 .dot i{display:block;width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);transition:background .3s,transform .3s}
@@ -89,19 +89,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cue{position:absolute;z-index:5;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);font:400 .68rem/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi);display:flex;flex-direction:column;align-items:center;gap:8px}
 .cue::after{content:"";width:1px;height:34px;background:linear-gradient(var(--gold),transparent)}
 @media(max-width:1099px){
-  .slide{width:min(86vw,calc(38vh*var(--ar)))}
-  .hero-copy{left:var(--gutter-l);bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}
-  .hero-copy h1{font-size:clamp(1.8rem,7.4vw,2.5rem);margin:8px 0 10px}
-  .hero-copy .eyebrow{letter-spacing:.2em;font-size:.66rem}
-  .chips{margin:10px 0 12px;gap:6px}
-  .chip{min-height:32px;padding:0 11px;font-size:.76rem}
-  .cta-row{gap:8px;flex-wrap:nowrap}
+  .slide{width:min(86vw,calc(34vh*var(--ar)))}
+  .stage::before{left:0;right:0;top:auto;bottom:0;width:auto;height:64%;background:linear-gradient(transparent,rgba(5,5,5,.9) 42%)}
+  .infos{top:auto;translate:0 0;left:var(--gutter-l);bottom:calc(env(safe-area-inset-bottom,0px) + 88px);width:calc(100% - var(--gutter-l) - var(--gutter-r))}
+  .info h1,.info h2{font-size:clamp(1.8rem,7.4vw,2.4rem);margin:8px 0 8px}
+  .eyebrow{letter-spacing:.2em;font-size:.66rem}
+  .info .lead{font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .chips{display:none}
+  .cta-row{gap:8px;flex-wrap:nowrap;margin-top:14px}
   .cta-row .btn{flex:1;padding:0 10px;letter-spacing:.1em;font-size:.68rem;min-height:44px}
-  .dots{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);right:50%;translate:50% 0;flex-direction:row;gap:0}
-  .cap{bottom:calc(env(safe-area-inset-bottom,0px) + 96px);max-width:calc(100% - 40px)}
+  .dots{display:none}
   .cue{display:none}
 }
-@media(max-width:1099px){.hero-copy .lead{display:none}}
+@media(max-width:1099px) and (max-height:720px){.info .lead{display:none}}
 @media(max-width:600px){.xs{display:none}}
 
 /* bands */
@@ -307,6 +307,202 @@ html:not([data-view="menu"]) .slipbar{display:none}
   .band>.bg img,.space img{transform:scale(1.05)!important}
   *{transition-duration:.01ms!important}
 }
+
+/* ===== views ===== */
+[data-view="admin"] .nav,[data-view="admin"] .dock,[data-view="admin"] .foot,[data-view="orders"] .nav,[data-view="orders"] .dock,[data-view="orders"] .foot,[data-view="menu"] .foot{display:none}
+.mnav a.l{font-size:1.7rem;padding:10px 0}
+.ph-tag{position:absolute;left:10px;top:10px;z-index:3;padding:5px 9px;border-radius:2px;background:rgba(8,8,8,.78);border:1px solid var(--line);font:500 .6rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);pointer-events:none}
+a.space{display:block;text-decoration:none;color:inherit}
+a.space:hover img{filter:brightness(1.08)}
+.space .go{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:500 .72rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.space .cp .btn{margin-top:12px;min-height:42px;padding:0 16px;font-size:.7rem}
+
+/* page header */
+.phead{padding-top:calc(var(--nav-h) + clamp(70px,12vw,150px));padding-bottom:clamp(56px,8vw,100px);min-height:min(78vh,620px);display:flex;align-items:flex-end}
+.phead>.wrap{width:100%}
+.phead>.bg::after{background:linear-gradient(180deg,rgba(8,8,8,.6),rgba(8,8,8,.42) 40%,rgba(8,8,8,.93))}
+.phead h1{font:500 clamp(2.6rem,6.4vw,5rem)/1.03 var(--display);margin:12px 0 16px;text-wrap:balance;max-width:16ch}
+.phead h1 em{font-style:italic;color:var(--gold-hi)}
+.phead .cta-row{margin-top:26px}
+.band.alt{background:#0b0b0b}
+
+/* properties */
+.props{display:grid;gap:22px;margin-top:44px;grid-template-columns:1fr}
+.prop{overflow:hidden;display:flex;flex-direction:column}
+.prop .ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:#111}
+.prop .ph img{width:100%;height:100%;object-fit:cover}
+.prop .bd2{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px;flex:1}
+.prop h3{font:500 2rem/1.1 var(--display);color:var(--gold-hi)}
+.prop p{color:#d3ccb9}
+.prop .cta-row{margin-top:auto;padding-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--gold-hi);background:rgba(8,8,8,.45)}
+.tag.soon{color:var(--muted);border-style:dashed}
+@media(min-width:900px){.props{grid-template-columns:1fr 1fr}}
+ol.steps{display:grid;gap:14px;margin:36px 0 0;padding:0;grid-template-columns:1fr;counter-reset:s}
+ol.steps li{list-style:none;counter-increment:s;padding:22px 22px 22px 72px;position:relative;color:#d3ccb9}
+ol.steps li b{display:block;font:500 1.3rem/1.2 var(--display);color:var(--gold-hi);margin-bottom:4px}
+ol.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:500 1.1rem var(--display);color:var(--gold-hi)}
+@media(min-width:900px){ol.steps{grid-template-columns:repeat(3,1fr)}}
+.minis{display:grid;gap:14px;margin-top:36px;grid-template-columns:repeat(2,1fr)}
+.mini{padding:20px}
+.mini small{display:block;font:500 .7rem/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.mini b{display:block;font:500 1.25rem/1.25 var(--display);margin-top:8px;color:var(--ink)}
+.mini span{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
+@media(min-width:900px){.minis{grid-template-columns:repeat(4,1fr)}}
+
+/* gallery */
+.gal{columns:2;column-gap:12px;margin-top:18px}
+.gal figure{break-inside:avoid;margin:0 0 12px;position:relative;overflow:hidden;border:1px solid var(--line-soft);border-radius:3px;cursor:zoom-in;background:#111}
+.gal img{width:100%;height:auto;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.82));font:400 .68rem/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi)}
+@media(min-width:760px){.gal{columns:3}}
+.lb{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.93);display:grid;place-items:center;padding:calc(64px + env(safe-area-inset-top,0px)) 16px calc(64px + env(safe-area-inset-bottom,0px))}
+.lb img{max-width:min(1200px,100%);max-height:100%;object-fit:contain;border:1px solid var(--line)}
+.lb .cp{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--gold-hi);font:400 .78rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase}
+.lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
+.lb .nv{position:absolute;top:50%;translate:0 -50%}
+.lb .prev{left:max(12px,env(safe-area-inset-left,0px))}
+.lb .next{right:max(12px,env(safe-area-inset-right,0px))}
+
+/* specials */
+.specials{display:grid;gap:18px;margin-top:40px;grid-template-columns:1fr}
+.sp{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sp .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#111}
+.sp .ph img{width:100%;height:100%;object-fit:cover}
+.sp .ph .age{position:absolute;right:10px;top:10px}
+.sp .bd2{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sp h3{font:500 1.6rem/1.1 var(--display)}
+.sp p{color:var(--muted);font-size:.92rem}
+.sp .pr{font:500 1.5rem/1.1 var(--display);color:var(--gold-hi)}
+.sp .pr s{font:300 .95rem var(--body);color:var(--muted);margin-left:8px}
+.sp .until{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sp .go{margin-top:auto;padding-top:10px;font:500 .74rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.nospecial{padding:36px 24px;text-align:center;margin-top:36px}
+.nospecial b{display:block;font:500 1.6rem var(--display);color:var(--gold-hi);margin-bottom:6px}
+@media(min-width:620px){.specials{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.specials{grid-template-columns:repeat(3,1fr)}}
+
+/* age badge + notes */
+.age{display:inline-grid;place-items:center;position:relative;width:28px;height:28px;border:2px solid #d9534f;border-radius:50%;flex:none;vertical-align:middle;background:rgba(8,8,8,.6);overflow:hidden}
+.age b{font:600 .56rem/1 var(--body);color:#f4c3be;position:relative;z-index:1}
+.age::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:2px;background:#d9534f;rotate:-45deg;translate:-50% -50%}
+.msec h3 .age{margin-left:10px;translate:0 -3px}
+.alcnote{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px 14px;border:1px solid rgba(217,83,79,.45);background:rgba(217,83,79,.07);font-size:.88rem;color:#e8d6d3;border-radius:2px}
+.alcnote b{font-weight:500}
+.bar3 h3 .age{margin-left:8px}
+
+/* enquiry + slip form */
+.field select{width:100%;min-height:50px;padding:12px 14px;background:#161616;border:1px solid var(--line);border-radius:2px;color:var(--ink);font:300 1rem/1.4 var(--body)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel .seg{max-width:none;margin-top:0}
+.segn{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:2px;background:#141414}
+.segn button{min-height:50px;border:0;background:none;font:500 .74rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:0 8px}
+.segn button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:#17120a}
+.err{color:#f0b0a6;font-size:.86rem;line-height:1.5;padding:12px 14px;border:1px solid rgba(233,164,155,.4);background:rgba(233,164,155,.07);border-radius:2px}
+.err ul{margin:4px 0 0;padding-left:18px}
+.ok{padding:18px;border-left:2px solid var(--gold);background:rgba(212,175,55,.08);color:#e7dfc8}
+.lines .opt{display:block;font-size:.78rem;color:var(--muted);font-weight:300;margin-top:2px}
+.paper .opt{display:block;font-size:.8rem;color:#6d6652}
+.paper .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.9rem}
+.paper .who small{display:block;font:500 .62rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#6d6652;margin-bottom:4px}
+.paper .who b{font-weight:500}
+.paper .st{display:inline-block;padding:5px 9px;border:1px solid #1a1710;border-radius:2px;font:500 .62rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.paper .alc{font-size:.8rem;color:#6d6652}
+
+/* options modal */
+.modal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px}
+.modal .scrim{position:absolute;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(3px)}
+.mcard{position:relative;width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;background:#0e0e0e;border:1px solid var(--line);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.mcard header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mcard h2{font:500 1.8rem/1.1 var(--display);color:var(--gold-hi)}
+.mcard header p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.og{border:0;padding:0;margin:0;min-width:0}
+.og legend{font:500 .72rem/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:0;margin-bottom:10px}
+.og legend small{color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px;font-size:.8rem}
+.oc{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 12px;border:1px solid var(--line-soft);border-radius:2px;margin-bottom:6px;cursor:pointer;background:#141414}
+.oc input{accent-color:var(--gold);width:18px;height:18px;flex:none}
+.oc:has(input:checked){border-color:var(--gold);background:rgba(212,175,55,.1)}
+.oc:has(input:disabled){opacity:.45;cursor:not-allowed}
+.mfoot2{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mfoot2 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.it-buy .add small{margin-left:4px}
+
+/* ===== admin + orders ===== */
+.aview{min-height:100vh;background:#0b0b0b;padding-bottom:70px}
+.abar{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);padding:calc(10px + env(safe-area-inset-top,0px)) var(--gutter-r) 10px var(--gutter-l)}
+.abar-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.abar img{height:36px;width:auto}
+.abar h1{font:500 1.3rem/1 var(--display);color:var(--gold-hi)}
+.abar .sp1{flex:1}
+.abar .btn{min-height:40px;padding:0 14px;font-size:.68rem}
+.atabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 10px;scrollbar-width:thin}
+.abody{max-width:1240px;margin:0 auto;padding:6px var(--gutter-r) 0 var(--gutter-l)}
+.prevnote{margin:14px 0 0;padding:10px 14px;border:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.acard{background:#121212;border:1px solid var(--line-soft);border-radius:4px;padding:18px}
+.acard h2{font:500 1.5rem/1.1 var(--display);color:var(--gold-hi);margin-bottom:12px}
+.acard h3{font:500 1.15rem/1.2 var(--display);color:var(--gold-hi);margin:0 0 8px}
+.agrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin-top:14px}
+.stat{padding:18px}
+.stat b{display:block;font:500 2.2rem/1 var(--display);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fi{width:100%;min-height:44px;padding:9px 12px;background:#161616;border:1px solid var(--line);border-radius:2px;color:var(--ink);font:300 .95rem/1.4 var(--body)}
+.fi.sm{min-height:38px;padding:5px 10px}
+textarea.fi{resize:vertical;min-height:80px}
+.alab{display:block;font:500 .68rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 7px}
+.afield{margin-bottom:14px}
+.arow{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.arow.c2{grid-template-columns:1fr 1fr}.arow.c3{grid-template-columns:1fr 1fr 1fr}}
+.atable{width:100%;border-collapse:collapse;font-size:.92rem}
+.atable th,.atable td{padding:10px 8px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:middle;font-weight:300}
+.atable th{font:500 .68rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.scrollx{overflow-x:auto}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+.mrow .nm small{display:block;color:var(--muted);font-size:.78rem}
+.mrow label{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+.mrow input[type=checkbox],.sw{accent-color:var(--gold);width:18px;height:18px}
+.msech{font:500 .74rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 4px}
+.login{max-width:430px;margin:calc(var(--nav-h) + 30px) auto 0;padding:30px 26px}
+.login img{height:56px;width:auto;margin:0 auto 18px}
+.login h1{font:500 1.9rem/1.1 var(--display);text-align:center;color:var(--gold-hi);margin-bottom:6px}
+.login p.s{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:20px}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.ords{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.ord{background:#131313;border:1px solid var(--line);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ord.done{opacity:.7}
+.ord .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ord .no{font:500 1.6rem/1 var(--display);color:var(--gold-hi)}
+.ord .loc{font-weight:500}
+.ord .meta{font-size:.8rem;color:var(--muted)}
+.ord ul{list-style:none;margin:0;padding:8px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);display:grid;gap:6px;font-size:.92rem}
+.ord li{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.ord li b{color:var(--gold-hi);font-weight:500}
+.ord li small{display:block;color:var(--muted)}
+.ord .nt{font-size:.88rem;padding:8px 10px;background:rgba(212,175,55,.08);border-left:2px solid var(--gold)}
+.ord .bot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ord .tot{font:500 1.4rem/1 var(--display);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.stt{display:inline-block;padding:5px 10px;border-radius:999px;font:500 .62rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line)}
+.stt.new{background:var(--gold);color:#17120a;border-color:var(--gold)}
+.stt.served{color:#9fd3ff;border-color:rgba(159,211,255,.5)}
+.stt.completed{color:#9fe0b0;border-color:rgba(159,224,176,.5)}
+.ord .acts2{display:flex;gap:8px;flex-wrap:wrap}
+.ord .acts2 .btn{min-height:40px;padding:0 14px;font-size:.68rem}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.9rem}
+.bars i{grid-column:1/-1;display:block;height:6px;background:var(--gold);border-radius:3px;min-width:2px}
+.minibtn{min-height:38px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--gold-hi);font:500 .68rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;border-radius:2px}
+.minibtn:hover{background:var(--gold);color:#17120a}
+.minibtn.danger{color:#e9a49b;border-color:rgba(233,164,155,.5)}
+.minibtn.danger:hover{background:#e9a49b;color:#17120a}
+@media(max-width:620px){.mrow{grid-template-columns:1fr 110px}.mrow label{grid-column:1/-1}}
+.toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));translate:-50% -16px;z-index:140}
+.toast.on{translate:-50% 0}
+
+.links a[aria-current="page"]{color:var(--gold-hi);border-color:var(--gold)}
+.ph-tag{font-style:normal}
+.seg.segn3{grid-template-columns:repeat(3,1fr);max-width:660px}
+.seg.segn3 button{font-size:.68rem;letter-spacing:.08em;padding:0 6px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -325,6 +521,8 @@ html:not([data-view="menu"]) .slipbar{display:none}
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   </defs>
 </svg>
 
@@ -335,20 +533,16 @@ html:not([data-view="menu"]) .slipbar{display:none}
     <a class="brand" href="#home" aria-label="ONE Restaurant | Lounge, home"><img src="img/logo.png" alt="ONE Restaurant | Lounge" width="90" height="46"></a>
 
     <a class="btn btn-ghost menu-only" href="#home" style="margin-left:auto"><svg class="ico"><use href="#i-back"/></svg><span>Back to Lounge</span></a>
-    <button class="iconbtn slipbtn menu-only" id="navSlip" type="button" aria-label="Open table order slip"><svg class="ico"><use href="#i-slip"/></svg><span class="badge" id="navBadge" hidden>0</span></button>
+    <button class="iconbtn slipbtn menu-only" id="navSlip" type="button" aria-label="Open order slip"><svg class="ico"><use href="#i-slip"/></svg><span class="badge" id="navBadge" hidden>0</span></button>
 
-    <nav class="links home-only" aria-label="Sections">
-      <a href="#experience">Experience</a>
-      <a href="#poolside">Poolside &amp; Lounge</a>
-      <a href="#culinary">Culinary</a>
-      <a href="#visit">Visit &amp; Hours</a>
+    <nav class="links home-only" aria-label="Pages">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#restaurant" data-nav="restaurant">Restaurant &amp; Lounge</a>
+      <a href="#accommodation" data-nav="accommodation">Accommodation</a>
+      <a href="#events" data-nav="events">Conference &amp; Events</a>
+      <a href="#entertainment" data-nav="entertainment">Entertainment</a>
+      <a href="#specials" data-nav="specials">Specials &amp; Promotions</a>
     </nav>
-    <div class="soc home-only">
-      <a class="iconbtn" href="https://www.instagram.com/onerestaurantandlounge?jplx=bDNhMm1yeHVrMDdq" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
-      <a class="iconbtn" href="https://www.facebook.com/share/1JjAKFS26A/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico f"><use href="#i-fb"/></svg></a>
-      <a class="iconbtn" href="https://www.tiktok.com/@onerestaurantandlounge?_r=1&amp;_t=ZS-9BXaFgpXkqy" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ico f"><use href="#i-tt"/></svg></a>
-      <a class="iconbtn" href="https://wa.me/27650793825" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
-    </div>
     <a class="btn btn-gold nav-cta home-only" href="#menu">Menu to Order</a>
     <button class="burger home-only" id="burger" type="button" aria-label="Open navigation" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
   </div>
@@ -356,12 +550,15 @@ html:not([data-view="menu"]) .slipbar{display:none}
 
 <div class="mnav" id="mnav" hidden>
   <div class="top"><img src="img/logo.png" alt="ONE Restaurant | Lounge" height="44" style="height:44px;width:auto"><button class="iconbtn" id="mclose" type="button" aria-label="Close navigation"><svg class="ico"><use href="#i-x"/></svg></button></div>
-  <a class="l" href="#experience">Experience</a>
-  <a class="l" href="#poolside">Poolside &amp; Lounge</a>
-  <a class="l" href="#culinary">Culinary</a>
-  <a class="l" href="#visit">Visit &amp; Hours</a>
+  <a class="l" href="#home">Home</a>
+  <a class="l" href="#restaurant">Restaurant &amp; Lounge</a>
+  <a class="l" href="#accommodation">Accommodation</a>
+  <a class="l" href="#events">Conference &amp; Events</a>
+  <a class="l" href="#entertainment">Entertainment</a>
+  <a class="l" href="#specials">Specials &amp; Promotions</a>
   <div class="row">
     <a class="btn btn-gold" href="#menu">Menu to Order</a>
+    <button class="btn btn-ghost" type="button" data-enq="General enquiry">Make an enquiry</button>
   </div>
   <div class="row">
     <a class="iconbtn" href="https://www.instagram.com/onerestaurantandlounge?jplx=bDNhMm1yeHVrMDdq" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
@@ -371,58 +568,24 @@ html:not([data-view="menu"]) .slipbar{display:none}
   </div>
 </div>
 
-<!-- ============ HOME VIEW ============ -->
-<main id="view-home">
-
+<!-- ============ HOME ============ -->
+<main id="view-home" class="page">
   <section class="hero" id="hero" aria-label="Arrival">
     <div class="stage" id="stage">
-      <div class="bd"><img src="img/hero-dining.jpg" alt="" aria-hidden="true"></div>
-      <div class="bd"><img src="img/hero-bar.jpg" alt="" aria-hidden="true"></div>
-      <div class="bd"><img src="img/hero-pool-dusk.jpg" alt="" aria-hidden="true"></div>
-      <div class="bd"><img src="img/hero-lounge-pool.jpg" alt="" aria-hidden="true"></div>
-
-      <div class="deck" id="deck">
-        <figure class="slide" style="--ar:1.5"><img src="img/hero-dining.jpg" alt="The ONE dining room with palm-leaf wall panels, ring pendant lights and the bar behind" fetchpriority="high"></figure>
-        <figure class="slide" style="--ar:.8"><img src="img/hero-bar.jpg" alt="The gold-lit ONE bar counter with tan bar stools and a glass back bar"></figure>
-        <figure class="slide" style="--ar:.75"><img src="img/hero-pool-dusk.jpg" alt="Guests lounging on the poolside deck at dusk under Martell umbrellas"></figure>
-        <figure class="slide" style="--ar:1.5"><img src="img/hero-lounge-pool.jpg" alt="Covered wicker lounge seating beside the pool and waterfall"></figure>
-      </div>
-
-      <div class="hero-copy" id="heroCopy">
-        <p class="eyebrow">Restaurant &nbsp;|&nbsp; Lounge<span class="xs"> &nbsp;·&nbsp; Glenwood, Durban</span></p>
-        <h1>Where luxury meets <em>affordability.</em></h1>
-        <p class="lead">Breakfast from 7 AM, flame-grilled lunch and dinner, and a poolside lounge that keeps going after dark.</p>
-        <div class="chips">
-          <span class="chip"><svg class="ico"><use href="#i-pin"/></svg>70 Alan Paton Rd, Glenwood</span>
-          <span class="chip"><svg class="ico" style="fill:var(--gold);stroke:none"><use href="#i-star"/></svg>4.2 rating</span>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-gold" href="#menu">Menu to Order</a>
-          <a class="btn btn-ghost" href="#experience">Explore the lounge</a>
-        </div>
-      </div>
-
-      <div class="cap"><h2>The Dining Room</h2><p>Palm-leaf panels, ring lights and a long bar.</p></div>
-      <div class="cap"><h2>The Bar &amp; Lounge</h2><p>A gold-lit counter and a glass back bar.</p></div>
-      <div class="cap"><h2>Poolside at Dusk</h2><p>Umbrellas, string lights and the waterfall.</p></div>
-      <div class="cap"><h2>Waterfall Lounge</h2><p>Covered seating beside the pool.</p></div>
-
-      <div class="dots" role="group" aria-label="Hero photos">
-        <button class="dot" type="button" aria-label="Dining room"><i></i></button>
-        <button class="dot" type="button" aria-label="Bar and lounge"><i></i></button>
-        <button class="dot" type="button" aria-label="Poolside at dusk"><i></i></button>
-        <button class="dot" type="button" aria-label="Waterfall lounge"><i></i></button>
-      </div>
+      <div id="bds" style="display:contents"></div>
+      <div class="deck" id="deck"></div>
+      <div class="infos" id="infos"></div>
+      <div class="dots" id="dots" role="group" aria-label="Hero photos"></div>
       <div class="cue" id="cue">Scroll</div>
     </div>
   </section>
 
-  <section class="band" id="experience">
+  <section class="band" id="about">
     <div class="bg"><img data-px=".08" src="img/dining-1.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
-      <p class="eyebrow rv">The Experience</p>
+      <p class="eyebrow rv">About ONE</p>
       <h2 class="t rv">Breakfast by day. <em>Flame-grill</em> by night. A lounge that stays up late.</h2>
-      <p class="sub rv">ONE sits in Glenwood with an indoor bar and dining room, a poolside deck with a waterfall, and a kitchen built around the open flame. Open seven days a week.</p>
+      <p class="sub rv">ONE Restaurant | Lounge sits in Glenwood, Durban, with an indoor bar and dining room, a poolside deck with a waterfall, and a kitchen built around the open flame. Stay with us, host your event here, and order from your table or your room. Open seven days a week.</p>
       <div class="tri">
         <article class="glass rv"><h3>Breakfast</h3><p class="time">7:00 AM – 11:00 AM</p><p class="d">Served every day, Monday included. English breakfasts, toasties, muesli bowls and lamb breakfast burgers.</p></article>
         <article class="glass rv" style="--d:.1s"><h3>Lunch &amp; Dinner</h3><p class="time">12:00 PM – 10:00 PM</p><p class="d">Tuesday to Sunday. Lamb chops, Portuguese chicken, gourmet burgers, seafood and shisanyama platters.</p></article>
@@ -431,7 +594,71 @@ html:not([data-view="menu"]) .slipbar{display:none}
       <div class="stats rv">
         <div><b>4.2</b><span>Guest rating</span></div>
         <div><b>7</b><span>Days a week</span></div>
-        <div><b>70</b><span>Alan Paton Road</span></div>
+        <div><b>2</b><span>Places to stay</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="explore">
+    <div class="bg"><img data-px=".08" src="img/pool-day-2.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Explore</p>
+      <h2 class="t rv">Everything at <em>ONE.</em></h2>
+      <p class="sub rv">Dine, stay, celebrate and unwind. Choose where to go next.</p>
+      <div class="spaces" id="exploreMount"></div>
+    </div>
+  </section>
+
+  <section class="band" id="teaserband">
+    <div class="bg"><img data-px=".08" src="img/bg-grill.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Specials &amp; Promotions</p>
+      <h2 class="t rv">On <em>right now.</em></h2>
+      <div class="specials" id="teaser"></div>
+      <div class="center rv"><a class="btn btn-ghost" href="#specials">All specials &amp; promotions</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="visit">
+    <div class="bg"><img data-px=".08" src="img/bg-visit.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Visit &amp; Hours</p>
+      <h2 class="t rv">Come hungry. <em>Stay late.</em></h2>
+      <div data-mount="visit"></div>
+    </div>
+  </section>
+
+  <section class="band" id="enquire">
+    <div class="bg"><img data-px=".08" src="img/hero-lounge-pool.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Make an enquiry</p>
+      <h2 class="t rv">Planning a stay or an <em>event?</em></h2>
+      <p class="sub rv">Tell us what you have in mind: a room, a conference, a birthday, a proposal. We will come back to you.</p>
+      <div class="cta-row rv"><button class="btn btn-gold" type="button" data-enq="General enquiry">Make an enquiry</button><a class="btn btn-ghost" href="https://wa.me/27650793825" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp us</a></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ RESTAURANT & LOUNGE ============ -->
+<main id="view-restaurant" class="page" hidden>
+  <section class="band phead">
+    <div class="bg"><img data-px=".08" src="img/hero-dining.jpg" alt=""></div>
+    <div class="wrap">
+      <p class="eyebrow">Restaurant &amp; Lounge</p>
+      <h1>Flame-grilled. <em>Poolside.</em> Open late.</h1>
+      <p class="sub">Breakfast from 7 AM, lunch and dinner from the open flame, and a bar and pool deck that keep going after dark.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="#menu">Menu to Order</a><button class="btn btn-ghost" type="button" data-enq="General enquiry">Make an enquiry</button></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <p class="eyebrow rv">The Experience</p>
+      <h2 class="t rv">Three ways to <em>spend the day.</em></h2>
+      <div class="tri">
+        <article class="glass rv"><h3>Breakfast</h3><p class="time">7:00 AM – 11:00 AM</p><p class="d">Served every day, Monday included. English breakfasts, toasties, muesli bowls and lamb breakfast burgers.</p></article>
+        <article class="glass rv" style="--d:.1s"><h3>Lunch &amp; Dinner</h3><p class="time">12:00 PM – 10:00 PM</p><p class="d">Tuesday to Sunday. Lamb chops, Portuguese chicken, gourmet burgers, seafood and shisanyama platters.</p></article>
+        <article class="glass rv" style="--d:.2s"><h3>Late Lounge</h3><p class="time">After dinner service</p><p class="d">The bar and the poolside deck carry on into the night, with bottles, shots and mocktails.</p></article>
       </div>
     </div>
   </section>
@@ -447,12 +674,6 @@ html:not([data-view="menu"]) .slipbar{display:none}
         <article class="space rv" style="--d:.1s"><img data-px=".05" src="img/pool-day-1.jpg" alt="Pool with waterfall features and yellow umbrellas on the timber deck" loading="lazy" decoding="async"><div class="cp"><h3>Poolside Deck &amp; Waterfall</h3><p>Timber decking, yellow umbrellas and two waterfall spouts over the pool.</p></div></article>
         <article class="space rv" style="--d:.2s"><img data-px=".05" src="img/pool-night.jpg" alt="The pool lit blue at night with the lounge glowing behind" loading="lazy" decoding="async"><div class="cp"><h3>Evenings at ONE</h3><p>String lights, a blue-lit pool and the lounge glowing behind the glass.</p></div></article>
       </div>
-      <div class="mosaic">
-        <figure class="tile rv" style="margin:0"><img src="img/dining-neon.jpg" alt="Dining room with the glowing ONE sign on a green tiled wall" loading="lazy" decoding="async"><span>The ONE wall</span></figure>
-        <figure class="tile rv" style="margin:0;--d:.08s"><img src="img/dj-booth.jpg" alt="DJ booth on a raised stage overlooking the pool terrace" loading="lazy" decoding="async"><span>DJ stage</span></figure>
-        <figure class="tile rv" style="margin:0;--d:.16s"><img src="img/dining-1.jpg" alt="Restaurant floor with wooden tables and striped chairs" loading="lazy" decoding="async"><span>Restaurant floor</span></figure>
-        <figure class="tile rv" style="margin:0;--d:.24s"><img src="img/hero-pool-dusk.jpg" alt="Poolside terrace at dusk under Martell umbrellas" loading="lazy" decoding="async"><span>Terrace at dusk</span></figure>
-      </div>
     </div>
   </section>
 
@@ -462,7 +683,6 @@ html:not([data-view="menu"]) .slipbar{display:none}
       <p class="eyebrow rv">Culinary</p>
       <h2 class="t rv">Cooked over <em>open flame.</em></h2>
       <p class="sub rv">Lamb, Portuguese chicken, burgers and shisanyama platters, all freshly crafted to order. Tap a dish to open it on the menu.</p>
-
       <div class="dishes">
         <article class="glass dish rv"><div class="ph"><img src="img/burger-portrait.jpg" alt="Gourmet burger topped with onion rings, with a cup of chips" loading="lazy" decoding="async"></div><div class="bd2"><h3>Gourmet Burgers</h3><p class="pr">From R145</p><p>Toasted brioche, signature sauce, hand-cut fries and battered onion rings.</p><a class="go" href="#menu" data-go="food|burgers">Order on the menu <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
         <article class="glass dish rv" style="--d:.08s"><div class="ph"><img src="img/ribs-plate.jpg" alt="Glazed lamb ribs on a green plate with a cup of chips" loading="lazy" decoding="async"></div><div class="bd2"><h3>Flame-Grilled Lamb Ribs</h3><p class="pr">300g · R185</p><p>House marinade and BBQ basting, with any two sides.</p><a class="go" href="#menu" data-go="food|mains">Order on the menu <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
@@ -471,83 +691,171 @@ html:not([data-view="menu"]) .slipbar{display:none}
         <article class="glass dish rv" style="--d:.08s"><div class="ph"><img src="img/platter-board.jpg" alt="Shisanyama platter on a ONE branded board with sausage, wings, pap and sambals" loading="lazy" decoding="async"></div><div class="bd2"><h3>Traditional Shisanyama</h3><p class="pr">Platters from R550</p><p>Open-flame platters seasoned with house braai rub, with pap or rolls, chakalaka and sambals.</p><a class="go" href="#menu" data-go="food|platters">Order on the menu <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
         <article class="glass dish rv" style="--d:.16s"><div class="ph"><img src="img/hake.jpg" alt="Hake fillet with chips, tartare sauce and cherry tomatoes" loading="lazy" decoding="async"></div><div class="bd2"><h3>Fresh Hake</h3><p class="pr">Battered hake · R165</p><p>Fresh hake fillet, light crisp batter and roasted garlic sauce.</p><a class="go" href="#menu" data-go="food|mains">Order on the menu <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
       </div>
-
-      <h3 class="sub-h rv">From the bar</h3>
-      <div class="dishes bar3">
-        <article class="glass dish rv"><div class="ph"><img src="img/martell-tray.jpg" alt="Martell VS bottle on a serving tray with brandy snifters" loading="lazy" decoding="async" style="object-position:50% 60%"></div><div class="bd2"><h3>Cognac</h3><ul><li>Martell VS <b>R1 400 · shot R48</b></li><li>Hennessy VS <b>R1 450 · shot R50</b></li><li>Courvoisier VSOP <b>R2 500 · shot R85</b></li></ul><a class="go" href="#menu" data-go="drinks|spirits1">Browse cognac &amp; whiskey <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
-        <article class="glass dish rv" style="--d:.08s"><div class="ph"><img src="img/bottles-row.jpg" alt="Row of Absolut, Tanqueray, Jameson, Hennessy and Courvoisier bottles on the bar" loading="lazy" decoding="async"></div><div class="bd2"><h3>Bottle Service</h3><ul><li>Absolut <b>R850</b></li><li>Tanqueray No.10 <b>R1 100</b></li><li>Jameson Select <b>R1 450</b></li></ul><a class="go" href="#menu" data-go="drinks|all">Open the drinks menu <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
-        <article class="glass dish rv" style="--d:.16s"><div class="ph"><img src="img/tequila-pour.jpg" alt="Bartender pouring two salt-rimmed lemon cocktails beside a bottle of elJimador" loading="lazy" decoding="async"></div><div class="bd2"><h3>Tequila &amp; Mocktails</h3><ul><li>elJimador Silver <b>R1 250 · shot R45</b></li><li>Olmeca Altos Blanco <b>R1 250 · shot R45</b></li><li>Mocktails <b>from R55</b></li></ul><a class="go" href="#menu" data-go="drinks|tequila">Browse tequila <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
-      </div>
-
-      <div class="center rv"><a class="btn btn-gold" href="#menu">Open Menu to Order</a></div>
+      <p class="mfoot rv" style="margin-top:22px">Pictures are for illustrative purposes.</p>
     </div>
   </section>
 
-  <section class="band" id="visit">
+  <section class="band alt" id="buffets">
+    <div class="wrap">
+      <p class="eyebrow rv">Buffets</p>
+      <h2 class="t rv">Come hungry. <em>Help yourself.</em></h2>
+      <p class="sub rv">Generous spreads for groups and celebrations. Buffet days, times and prices will be shown here.</p>
+      <div class="mosaic" id="buffetMount"></div>
+      <div class="cta-row rv" style="margin-top:28px"><button class="btn btn-gold" type="button" data-enq="Buffet enquiry">Enquire about a buffet</button></div>
+    </div>
+  </section>
+
+  <section class="band" id="cocktails">
+    <div class="bg"><img data-px=".08" src="img/bg-drinks.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">From the bar</p>
+      <h2 class="t rv">Cocktails &amp; <em>mocktails.</em></h2>
+      <p class="sub rv">Mocktails are on the menu now. The new cocktail list is being added.</p>
+      <div class="dishes bar3" style="margin-top:36px">
+        <article class="glass dish rv"><div class="ph"><img src="img/tequila-pour.jpg" alt="Bartender pouring two salt-rimmed lemon cocktails beside a bottle of elJimador" loading="lazy" decoding="async"></div><div class="bd2"><h3>Cocktails <span class="age" title="No under 18s" role="img" aria-label="No under 18s"><b>18+</b></span></h3><p>The new bar menu is on its way. Order spirits, bottles and shots from the drinks menu in the meantime.</p><a class="go" href="#menu" data-go="drinks|all">Open the drinks menu <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+        <article class="glass dish rv" style="--d:.08s"><div class="bd2" style="padding-top:26px"><h3>Mocktails</h3><ul id="cockMount"></ul><a class="go" href="#menu" data-go="cocktails|all">Order mocktails <svg class="ico"><use href="#i-arrow"/></svg></a></div></article>
+      </div>
+      <div class="alcnote rv"><span class="age" title="No under 18s" role="img" aria-label="No under 18s"><b>18+</b></span><span><b>No under 18s.</b> Please drink responsibly.</span></div>
+    </div>
+  </section>
+
+  <section class="band" id="visit2">
     <div class="bg"><img data-px=".08" src="img/bg-visit.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <p class="eyebrow rv">Visit &amp; Hours</p>
       <h2 class="t rv">Come hungry. <em>Stay late.</em></h2>
-      <div class="visit-grid">
-        <div class="glass rv">
-          <h3>Opening hours</h3>
-          <table class="hours" aria-label="Opening hours">
-            <tbody>
-              <tr data-day="Monday"><th scope="row">Monday</th><td>7:00 AM – 11:00 AM<small>Breakfast only</small></td></tr>
-              <tr data-day="Tuesday"><th scope="row">Tuesday</th><td>7:00 AM – 11:00 AM <small>Breakfast</small>12:00 PM – 10:00 PM <small>Lunch &amp; dinner</small></td></tr>
-              <tr data-day="Wednesday"><th scope="row">Wednesday</th><td>7:00 AM – 11:00 AM <small>Breakfast</small>12:00 PM – 10:00 PM <small>Lunch &amp; dinner</small></td></tr>
-              <tr data-day="Thursday"><th scope="row">Thursday</th><td>7:00 AM – 11:00 AM <small>Breakfast</small>12:00 PM – 10:00 PM <small>Lunch &amp; dinner</small></td></tr>
-              <tr data-day="Friday"><th scope="row">Friday</th><td>7:00 AM – 11:00 AM <small>Breakfast</small>12:00 PM – 10:00 PM <small>Lunch &amp; dinner</small></td></tr>
-              <tr data-day="Saturday"><th scope="row">Saturday</th><td>7:00 AM – 11:00 AM <small>Breakfast</small>12:00 PM – 10:00 PM <small>Lunch &amp; dinner</small></td></tr>
-              <tr data-day="Sunday"><th scope="row">Sunday</th><td>7:00 AM – 11:00 AM <small>Breakfast</small>12:00 PM – 10:00 PM <small>Lunch &amp; dinner</small></td></tr>
-            </tbody>
-          </table>
-          <p class="notice"><b>Late lounge</b>The bar and poolside lounge stay open after dinner service.</p>
-        </div>
-        <div class="glass rv" style="--d:.1s">
-          <h3>Find us</h3>
-          <div class="rating"><b>4.2</b><span class="stack" style="gap:2px" aria-hidden="true"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico" style="opacity:.45"><use href="#i-star"/></svg></span><span class="sr">4.2 out of 5 stars</span></div>
-          <address class="addr"><span>ONE Restaurant | Lounge</span><span>70 Alan Paton Road, 191 Esther Roberts Rd</span><span>Glenwood, Durban</span><span>KwaZulu-Natal, 4001</span></address>
-          <div class="stack">
-            <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=70+Alan+Paton+Road%2C+Glenwood%2C+Durban%2C+4001" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Get directions</a>
-            <a class="btn btn-ghost" href="https://waze.com/ul?q=70%20Alan%20Paton%20Road%20Glenwood%20Durban" target="_blank" rel="noopener">Open in Waze</a>
-          </div>
-          <div class="phone"><svg class="ico" style="color:var(--gold)"><use href="#i-phone"/></svg><span id="phoneTxt">065 079 3825</span><button class="iconbtn" type="button" id="copyPhone" aria-label="Copy phone number"><svg class="ico"><use href="#i-copy"/></svg></button><a class="iconbtn" href="https://wa.me/27650793825" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a></div>
-          <p class="notice"><b>Culinary &amp; allergy notice</b>All our dishes are freshly crafted to order using premium, locally sourced ingredients. Please allow our kitchen team ample time to prepare your culinary experience. Please notify your server of any food allergies or dietary requirements before ordering, as our kitchen processes nuts, dairy, gluten, and seafood.</p>
-        </div>
+      <div data-mount="visit"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ACCOMMODATION ============ -->
+<main id="view-accommodation" class="page" hidden>
+  <section class="band phead">
+    <div class="bg"><img data-px=".08" src="img/pool-day-1.jpg" alt=""></div>
+    <div class="wrap">
+      <p class="eyebrow">Accommodation</p>
+      <h1>Stay with <em>ONE.</em></h1>
+      <p class="sub">Two places to stay, and ONE's kitchen and bar a tap away. Order food and drinks straight to your room.</p>
+      <div class="cta-row"><button class="btn btn-gold" type="button" data-enq="Accommodation enquiry">Enquire about a stay</button><a class="btn btn-ghost" href="#menu" data-preset="rooms|">Order to your room</a></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <p class="eyebrow rv">Where to stay</p>
+      <h2 class="t rv">Cavendish Lodge &amp; <em>One Guest House.</em></h2>
+      <p class="sub rv">Room types, rates and photos for each property will be added here.</p>
+      <div class="props" id="propMount"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bg"><img data-px=".08" src="img/dining-neon.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Dining in your room</p>
+      <h2 class="t rv">Order without <em>leaving your room.</em></h2>
+      <ol class="steps">
+        <li class="glass rv"><b>Choose your food and drinks</b>Open Menu to Order and add what you would like to your slip.</li>
+        <li class="glass rv" style="--d:.1s"><b>Tell us where you are</b>Pick Rooms, then Cavendish Lodge or One Guest House, and your room number.</li>
+        <li class="glass rv" style="--d:.2s"><b>Send and pay</b>Send your order (it also goes to ONE on WhatsApp), then pay the member of staff by cash or card (speedpoint).</li>
+      </ol>
+      <div class="cta-row rv" style="margin-top:30px"><a class="btn btn-gold" href="#menu" data-preset="rooms|">Menu to Order</a></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ CONFERENCE & EVENTS ============ -->
+<main id="view-events" class="page" hidden>
+  <section class="band phead">
+    <div class="bg"><img data-px=".08" src="img/dining-neon.jpg" alt=""></div>
+    <div class="wrap">
+      <p class="eyebrow">Conference &amp; Events</p>
+      <h1>Your occasion, <em>perfectly hosted.</em></h1>
+      <p class="sub">Conferences, birthdays, anniversaries, showers, graduations and proposals, with ONE's kitchen and bar behind you.</p>
+      <div class="cta-row"><button class="btn btn-gold" type="button" data-enq="Event enquiry">Enquire about an event</button></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <p class="eyebrow rv">Conferences</p>
+      <h2 class="t rv">Meet, present, <em>and break bread.</em></h2>
+      <p class="sub rv">Conference details will be shown here, so planners can see what is on offer at a glance.</p>
+      <div class="minis">
+        <div class="glass mini rv"><small>Capacity</small><b>To be confirmed</b><span>Guests per set-up</span></div>
+        <div class="glass mini rv" style="--d:.06s"><small>Set-ups</small><b>To be confirmed</b><span>Boardroom, theatre, cocktail</span></div>
+        <div class="glass mini rv" style="--d:.12s"><small>Equipment</small><b>To be confirmed</b><span>Screens, sound, Wi-Fi</span></div>
+        <div class="glass mini rv" style="--d:.18s"><small>Catering</small><b>To be confirmed</b><span>Breakfast, lunch, buffets</span></div>
+      </div>
+      <div class="cta-row rv" style="margin-top:28px"><button class="btn btn-gold" type="button" data-enq="Conference enquiry">Enquire about a conference</button></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="bg"><img data-px=".08" src="img/pool-night.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">Perfect venue for</p>
+      <h2 class="t rv">Every reason to <em>celebrate.</em></h2>
+      <div class="spaces" id="occMount"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ENTERTAINMENT ============ -->
+<main id="view-entertainment" class="page" hidden>
+  <section class="band phead">
+    <div class="bg"><img data-px=".08" src="img/dj-booth.jpg" alt=""></div>
+    <div class="wrap">
+      <p class="eyebrow">Entertainment</p>
+      <h1>The stage is <em>set.</em></h1>
+      <p class="sub">A DJ stage above the pool terrace, a blue-lit pool and a lounge that glows after dark.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="#menu">Menu to Order</a><button class="btn btn-ghost" type="button" data-enq="Event enquiry">Book the venue</button></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <p class="eyebrow rv">After dark</p>
+      <h2 class="t rv">Music, pool lights <em>and good company.</em></h2>
+      <div class="tri">
+        <article class="glass rv"><h3>DJ stage</h3><p class="d">A raised DJ booth overlooking the pool terrace.</p></article>
+        <article class="glass rv" style="--d:.1s"><h3>Poolside evenings</h3><p class="d">String lights, a blue-lit pool and the lounge glowing behind the glass.</p></article>
+        <article class="glass rv" style="--d:.2s"><h3>Programme</h3><p class="d">The weekly entertainment programme will be shown here once it is confirmed.</p></article>
       </div>
     </div>
   </section>
 
-  <footer class="foot">
+  <section class="band" id="gallery">
+    <div class="bg"><img data-px=".08" src="img/v-poolside.jpg" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
-      <div class="foot-grid">
-        <div>
-          <img src="img/logo.png" alt="ONE Restaurant | Lounge" width="126" height="64">
-          <p>Flame-grilled food, a stocked bar and a poolside lounge in Glenwood, Durban. Where luxury meets affordability.</p>
-          <div class="stack">
-            <a class="iconbtn" href="https://www.instagram.com/onerestaurantandlounge?jplx=bDNhMm1yeHVrMDdq" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
-            <a class="iconbtn" href="https://www.facebook.com/share/1JjAKFS26A/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico f"><use href="#i-fb"/></svg></a>
-            <a class="iconbtn" href="https://www.tiktok.com/@onerestaurantandlounge?_r=1&amp;_t=ZS-9BXaFgpXkqy" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ico f"><use href="#i-tt"/></svg></a>
-            <a class="iconbtn" href="https://wa.me/27650793825" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
-          </div>
-        </div>
-        <div>
-          <h4>Visit</h4>
-          <p style="margin-top:0">70 Alan Paton Road,<br>191 Esther Roberts Rd,<br>Glenwood, Durban,<br>KwaZulu-Natal, 4001</p>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <p style="margin-top:0">065 079 3825</p>
-          <div class="stack"><a class="btn btn-gold" href="#menu">Menu to Order</a></div>
-        </div>
-      </div>
-      <p class="legal">Open 7 days. Breakfast 7:00 AM – 11:00 AM. Lunch &amp; dinner 12:00 PM – 10:00 PM, Tuesday to Sunday.</p>
+      <p class="eyebrow rv">Gallery</p>
+      <h2 class="t rv">Good times <em>at ONE.</em></h2>
+      <div class="pills" id="galPills" role="group" aria-label="Gallery filter"></div>
+      <div class="gal" id="galMount"></div>
     </div>
-  </footer>
+  </section>
 </main>
 
-<!-- ============ MENU VIEW ============ -->
+<!-- ============ SPECIALS ============ -->
+<main id="view-specials" class="page" hidden>
+  <section class="band phead">
+    <div class="bg"><img data-px=".08" src="img/bg-grill.jpg" alt=""></div>
+    <div class="wrap">
+      <p class="eyebrow">Specials &amp; Promotions</p>
+      <h1>On the menu <em>right now.</em></h1>
+      <p class="sub">Offers from the kitchen and the bar, posted by the ONE team.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="#menu">Menu to Order</a></div>
+    </div>
+  </section>
+  <section class="band alt">
+    <div class="wrap">
+      <div class="specials" id="specMount" style="margin-top:0"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MENU TO ORDER ============ -->
 <main id="view-menu" class="mview" hidden>
   <div class="mbg" aria-hidden="true">
     <img id="bgFood" class="on" src="img/bg-food.jpg" alt="">
@@ -557,12 +865,13 @@ html:not([data-view="menu"]) .slipbar{display:none}
     <div class="mhead">
       <p class="eyebrow">ONE Restaurant | Lounge</p>
       <h1 style="margin-top:10px">Menu <em>to Order</em></h1>
-      <p>Browse the menu, add what you would like to your table slip and show it to your waiter.</p>
+      <p>Browse the menu, build your order, then send it and show your slip to the waiter.</p>
     </div>
 
-    <div class="seg" role="tablist" aria-label="Menu type">
-      <button id="tabFood" role="tab" type="button" aria-selected="true" data-menu="food">Food Menu</button>
-      <button id="tabDrinks" role="tab" type="button" aria-selected="false" data-menu="drinks">Drinks &amp; Bottle Menu</button>
+    <div class="seg segn3" role="tablist" aria-label="Menu type">
+      <button id="tabFood" role="tab" type="button" aria-selected="true" data-menu="food">Food</button>
+      <button id="tabDrinks" role="tab" type="button" aria-selected="false" data-menu="drinks">Drinks &amp; Bottles</button>
+      <button id="tabCocktails" role="tab" type="button" aria-selected="false" data-menu="cocktails">Cocktails &amp; Mocktails</button>
     </div>
 
     <div class="search">
@@ -579,23 +888,88 @@ html:not([data-view="menu"]) .slipbar{display:none}
   </div>
 </main>
 
-<!-- floating dock (home) -->
+<!-- ============ ORDERS (floor screen) ============ -->
+<main id="view-orders" class="aview" hidden>
+  <div class="abar"><div class="abar-in">
+    <img src="img/logo.png" alt="ONE Restaurant | Lounge"><h1>Orders</h1><span class="sp1"></span>
+    <a class="btn btn-ghost" href="#admin">Admin</a><a class="btn btn-ghost" href="#home">Website</a>
+  </div></div>
+  <div class="abody"><p class="prevnote">Preview: the shared Orders screen that staff keep open on a tablet or at reception. It updates by itself. Orders placed on the website in this browser appear here, and each is also sent to ONE on WhatsApp.</p><div id="ordersMount"></div></div>
+</main>
+
+<!-- ============ ADMIN ============ -->
+<main id="view-admin" class="aview" hidden>
+  <div id="adminMount"></div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="img/logo.png" alt="ONE Restaurant | Lounge" width="126" height="64">
+        <p>Flame-grilled food, a stocked bar, a poolside lounge and places to stay in Glenwood, Durban. Where luxury meets affordability.</p>
+        <div class="stack">
+          <a class="iconbtn" href="https://www.instagram.com/onerestaurantandlounge?jplx=bDNhMm1yeHVrMDdq" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
+          <a class="iconbtn" href="https://www.facebook.com/share/1JjAKFS26A/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico f"><use href="#i-fb"/></svg></a>
+          <a class="iconbtn" href="https://www.tiktok.com/@onerestaurantandlounge?_r=1&amp;_t=ZS-9BXaFgpXkqy" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ico f"><use href="#i-tt"/></svg></a>
+          <a class="iconbtn" href="https://wa.me/27650793825" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p style="margin-top:0">70 Alan Paton Road,<br>191 Esther Roberts Rd,<br>Glenwood, Durban,<br>KwaZulu-Natal, 4001</p>
+        <p style="margin-top:14px">065 079 3825</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p style="margin-top:0;line-height:2"><a href="#restaurant">Restaurant &amp; Lounge</a><br><a href="#accommodation">Accommodation</a><br><a href="#events">Conference &amp; Events</a><br><a href="#entertainment">Entertainment</a><br><a href="#specials">Specials &amp; Promotions</a></p>
+        <div class="stack"><a class="btn btn-gold" href="#menu">Menu to Order</a></div>
+      </div>
+    </div>
+    <p class="legal"><span class="age" title="No under 18s" role="img" aria-label="No under 18s" style="width:22px;height:22px;margin-right:8px;translate:0 -2px"><b style="font-size:.48rem">18+</b></span>No under 18s where alcohol is served. Please drink responsibly. Pictures are for illustrative purposes. Open 7 days. Breakfast 7:00 AM – 11:00 AM. Lunch &amp; dinner 12:00 PM – 10:00 PM, Tuesday to Sunday. <a href="#admin" style="margin-left:6px;opacity:.7">Staff</a></p>
+  </div>
+</footer>
+
+<!-- floating dock -->
 <div class="dock home-only" id="dock">
   <a class="btn btn-gold" href="#menu">Menu to Order</a>
+  <button class="iconbtn" type="button" data-enq="General enquiry" aria-label="Make an enquiry"><svg class="ico"><use href="#i-msg"/></svg></button>
   <a class="iconbtn" href="https://wa.me/27650793825" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg class="ico"><use href="#i-wa"/></svg></a>
   <a class="iconbtn" href="https://www.google.com/maps/search/?api=1&amp;query=70+Alan+Paton+Road%2C+Glenwood%2C+Durban%2C+4001" target="_blank" rel="noopener" aria-label="Directions"><svg class="ico"><use href="#i-pin"/></svg></a>
 </div>
 
 <!-- slip bar (menu) -->
 <div class="slipbar menu-only" id="slipbar">
-  <div class="sum"><small id="sbCount">Table order slip</small><b id="sbTotal">R0</b></div>
+  <div class="sum"><small id="sbCount">Order slip</small><b id="sbTotal">R0</b></div>
   <button class="btn btn-gold" id="openSlip" type="button">View slip</button>
 </div>
 
-<!-- slip sheet -->
+<!-- order slip sheet -->
 <div class="sheet" id="sheet" hidden>
-  <div class="scrim" id="scrim"></div>
+  <div class="scrim" data-close="sheet"></div>
   <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+</div>
+
+<!-- enquiry sheet -->
+<div class="sheet" id="enq" hidden>
+  <div class="scrim" data-close="enq"></div>
+  <div class="panel" id="enqPanel" role="dialog" aria-modal="true" aria-labelledby="enqTitle"></div>
+</div>
+
+<!-- options modal -->
+<div class="modal" id="opt" hidden>
+  <div class="scrim" data-close="opt"></div>
+  <div class="mcard" id="optCard" role="dialog" aria-modal="true" aria-labelledby="optTitle"></div>
+</div>
+
+<!-- lightbox -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="iconbtn x" type="button" data-lb="close" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <button class="iconbtn nv prev" type="button" data-lb="prev" aria-label="Previous photo"><svg class="ico" style="rotate:180deg"><use href="#i-chev"/></svg></button>
+  <img id="lbImg" src="" alt="">
+  <button class="iconbtn nv next" type="button" data-lb="next" aria-label="Next photo"><svg class="ico"><use href="#i-chev"/></svg></button>
+  <p class="cp" id="lbCap"></p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -610,12 +984,15 @@ var clamp=function(v,a,b){return Math.min(b===undefined?1:b,Math.max(a===undefin
 var smooth=function(x){return x*x*(3-2*x)};
 var root=document.documentElement;
 var WA="27650793825";
-function money(n){return "R"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "R"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad(n){return String(n).length<3?("00"+n).slice(-3):String(n)}
+var AGE='<span class="age" title="No under 18s" role="img" aria-label="No under 18s"><b>18+</b></span>';
 
 /* ---------- toast ---------- */
 var toastEl=$("#toast"),toastT;
-function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("on")},2200)}
+function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("on")},2400)}
+
 
 /* ---------- MENU DATA ---------- */
 function V(label,price){return [label,price]}
@@ -624,7 +1001,7 @@ function B(n,b,s){var v=[];if(b)v.push(["Bottle",b]);if(s)v.push(["Shot",s]);ret
 function X(n,p){return [n,"",[["",p]]]}
 
 var FOOD_CATS=[["all","All"],["breakfast","Breakfast (Until 11AM)"],["tapas","Tapas & Starters"],["salads","Salads & Toasties"],["pasta","Pasta"],["burgers","Gourmet Burgers"],["mains","Mains & Combos"],["platters","Platters & Shisanyama"],["desserts","Desserts"],["kids","Kiddies Menu"]];
-var DRINK_CATS=[["all","All"],["bubbly","Champagnes & Sparkling"],["wine","Wines (Bottle)"],["spirits1","Cognac & Whiskey"],["tequila","Tequila"],["gin","Gin"],["vodkarum","Vodka & Rum"],["beer","Beers"],["shooters","Shooters & Mocktails"],["soft","Soft Drinks & Mixers"]];
+var DRINK_CATS=[["all","All"],["bubbly","Champagnes & Sparkling"],["wine","Wines (Bottle)"],["spirits1","Cognac & Whiskey"],["tequila","Tequila"],["gin","Gin"],["vodkarum","Vodka & Rum"],["beer","Beers"],["shooters","Shooters"],["soft","Soft Drinks & Mixers"]];
 
 var FOOD=[
  {cat:"breakfast",title:"Breakfast",note:"Served until 11AM",items:[
@@ -705,7 +1082,6 @@ var DRINKS=[
  {cat:"vodkarum",title:"Rum",items:[B("Bacardi Rum",900,30),B("Bumbu Rum",1300,50)]},
  {cat:"beer",title:"Beers & Ciders",items:[X("Brutal Fruit Ruby",40),X("Bernini Blush",40),X("Bernini Classic",40),X("Bernini Mimosa",50),X("Belgravia gin & tonic",50),X("Belgravia gin & dry lemon",50),X("Castle Lager",35),X("Castle Light",40),X("Castle Milk Stout",45),X("Carling Black label",35),X("Corona",50),X("Flying Fish Lemon",45),X("Hansa Pilsner",38),X("Heineken",45),X("Heineken Blade Draught",50),X("Hunters Dry",45),X("Hunters Gold",45),X("Hunters Extreme",50),X("Ice Tropez",135),X("Red Square",60),X("Stella",45),X("Sol",45),X("Savanna",50),X("Smirnoff Pine Twist",45),X("Windhoek Draught",55)]},
  {cat:"shooters",title:"Shooters",items:[B("Amarula",750,30),B("Blow Job",0,40),B("Bob Marley",0,40),B("Flaming Lamborghini",0,200),B("Liquid Cocaine",0,50),B("Jagermeister",850,35),B("Jager Bomb – 3 Shots",0,120),B("Tang Sourz",500,30),B("Strawberry Lips",500,30),B("Spring Bok",0,40)]},
- {cat:"shooters",title:"Mocktails",items:[X("Cosmo Crush",55),X("Pina Colada",70),X("Mojito",55),X("Virgin Daiquiri",65),X("Berry Citrus Twist",55)]},
  {cat:"soft",title:"Spring Water",items:[X("Valpre Sparkling Water",30),X("Valpre Still Water",30),X("Valpre Still Water NRB 750ml",60)]},
  {cat:"soft",title:"Cooldrinks",items:[X("Coke",35),X("Coke Zero",35),X("Fanta Orange",35),X("Cream Soda",35),X("Sprite",35),X("Appletiser",45),X("Grapetiser",45)]},
  {cat:"soft",title:"Red Bull 250ml",items:[X("Red Bull Original",40),X("Red Bull Flavours",40)]},
@@ -714,6 +1090,39 @@ var DRINKS=[
  {cat:"soft",title:"Mixers",items:[X("Passion Fruit & Lemonade",50),X("Lime & Lemonade",50),X("Kola Tonic & Lemonade",50)]}
 ];
 
+
+
+/* ---------- extra menu data ---------- */
+var ALCCATS={bubbly:1,wine:1,spirits1:1,tequila:1,gin:1,vodkarum:1,beer:1,shooters:1};
+DRINKS.forEach(function(s){s.alc=!!ALCCATS[s.cat]});
+var COCKTAIL_CATS=[["all","All"],["mocktails","Mocktails"],["cocktails","Cocktails"]];
+var COCKTAILS=[
+ {cat:"mocktails",title:"Mocktails",items:[X("Cosmo Crush",55),X("Pina Colada",70),X("Mojito",55),X("Virgin Daiquiri",65),X("Berry Citrus Twist",55)]},
+ {cat:"cocktails",title:"Cocktails",alc:true,note:"The new cocktail menu is being added.",items:[]}
+];
+var LISTS={food:FOOD,drinks:DRINKS,cocktails:COCKTAILS};
+var CATS={food:FOOD_CATS,drinks:DRINK_CATS,cocktails:COCKTAIL_CATS};
+var MKEY={food:"f",drinks:"d",cocktails:"c"};
+
+/* options on dishes (from the printed menu; to be confirmed with the owner) */
+var SIDES=["Hand-cut chips","Seasonal veg","Mashed potatoes","Savoury rice","Garden salad"];
+var SAUCES=["Garlic butter","Lemon butter","Peri-peri"];
+function G(name,min,max,choices){return {name:name,min:min,max:max,choices:choices}}
+function optsFor(title,it){
+  var name=it[0],desc=it[1],o=[];
+  if(title==="Mains"||title==="Combos")o.push(G("Choose your sides",2,2,SIDES));
+  if(title==="Combos"&&/prawn|calamari|hake/i.test(desc))o.push(G("Seafood sauce",1,1,SAUCES));
+  if(name==="Grilled Prawns")o.push(G("Sauce",1,1,SAUCES));
+  if(name==="Quarter Chicken"||name==="Half Chicken")o.push(G("Basting",1,1,["Portuguese","BBQ"]));
+  if(title==="Pasta")o.push(G("Choose your pasta",1,1,["Penne","Linguini"]));
+  if(name==="Flame-Grilled Wings")o.push(G("Basting",1,1,["BBQ","Portuguese","Peri-peri"]));
+  if(name==="Calamari Tapas")o.push(G("Style",1,1,["Crispy fried","Cajun-grilled"]));
+  if(name==="Chicken Livers or Giblets"){o.push(G("Choice",1,1,["Chicken livers","Giblets"]));o.push(G("Peri-peri heat",1,1,["Hot","Mild"]))}
+  if(title==="Traditional Shisanyama")o.push(G("Served with",1,1,["Pap","Portuguese rolls"]));
+  if(/scrambled or fried/i.test(desc))o.push(G("Eggs",1,1,["Scrambled","Fried"]));
+  return o;
+}
+
 /* index items */
 var ITEMS={};
 function indexMenu(list,key){
@@ -721,304 +1130,862 @@ function indexMenu(list,key){
     sec.menu=key;
     sec.rows=sec.items.map(function(it,ii){
       var id=key+si+"_"+ii;
-      var vs=it[2].map(function(v,vi){var k=id+":"+vi;ITEMS[k]={name:it[0],variant:v[0],price:v[1],menu:key};return {k:k,label:v[0],price:v[1]}});
-      return {id:id,name:it[0],desc:it[1],vs:vs};
+      var opts=key==="f"?optsFor(sec.title,it):[];
+      var vs=it[2].map(function(v,vi){var k=id+":"+vi;ITEMS[k]={name:it[0],variant:v[0],price:v[1],base:v[1],menu:key,alc:!!sec.alc,opts:opts,rid:id};return {k:k,label:v[0]}});
+      return {id:id,name:it[0],desc:it[1],vs:vs,opts:opts};
     });
   });
 }
-indexMenu(FOOD,"f");indexMenu(DRINKS,"d");
+indexMenu(FOOD,"f");indexMenu(DRINKS,"d");indexMenu(COCKTAILS,"c");
+
+/* ---------- STORE (preview keeps everything in this browser) ---------- */
+var KEY="one-preview-v2";
+function defaults(){return {
+  seq:0,orders:[],enquiries:[],lastOrder:"",
+  specials:[
+    {id:"sp1",title:"Ribs & Wings Combo",text:"200g flame-grilled BBQ lamb ribs and three Portuguese chicken wings, with any two sides.",price:"R225",was:"R250",until:"",img:"ribs-plate.jpg",alc:false,active:true,sample:true},
+    {id:"sp2",title:"Burger Night",text:"Any gourmet burger with hand-cut fries and battered onion rings.",price:"From R129",was:"",until:"",img:"burger-portrait.jpg",alc:false,active:true,sample:true},
+    {id:"sp3",title:"Bottle Service Special",text:"Ask your waiter about this week's bottle offers.",price:"",was:"",until:"",img:"bottles-row.jpg",alc:true,active:true,sample:true}
+  ],
+  tables:"1-20",
+  props:{cav:{name:"Cavendish Lodge",rooms:"1-10"},ogh:{name:"One Guest House",rooms:"1-10"}},
+  price:{},hide:{},hero:{},
+  staff:[
+    {id:"st1",name:"Owner",email:"",role:"Owner",locked:true},
+    {id:"st2",name:"Sample Manager",email:"manager@example.com",role:"Manager"},
+    {id:"st3",name:"Sample Receptionist",email:"reception@example.com",role:"Reception"}
+  ],
+  cart:[],
+  slip:{loc:"",prop:"",table:"",room:"",name:"",pay:"",notes:"",tried:false}
+}}
+var DB=defaults(),cart=DB.cart,slip=DB.slip,lineSeq=0;
+function loadDB(){
+  try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);Object.keys(DB).forEach(function(k){if(o[k]!==undefined)DB[k]=o[k]})}}catch(e){}
+  if(!DB.slip||typeof DB.slip!=="object")DB.slip=defaults().slip;
+  if(!Array.isArray(DB.cart))DB.cart=[];
+  cart=DB.cart=DB.cart.filter(function(l){return l&&ITEMS[l.k]&&l.q>0&&Array.isArray(l.opts)});
+  slip=DB.slip;slip.tried=false;
+  cart.forEach(function(l){var n=parseInt(String(l.id).replace(/\D/g,""),10)||0;if(n>lineSeq)lineSeq=n});
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function applyPrices(){Object.keys(ITEMS).forEach(function(k){var o=DB.price[k];ITEMS[k].price=(o!=null&&isFinite(o)&&o!=="")?+o:ITEMS[k].base})}
+function expand(s){
+  var out=[];
+  String(s||"").split(/[,\n;]+/).forEach(function(tok){
+    tok=tok.trim();if(!tok)return;
+    var m=tok.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){var a=+m[1],b=+m[2];if(b>=a&&b-a<500){for(var i=a;i<=b;i++)out.push(String(i))}}
+    else out.push(tok);
+  });
+  return out.filter(function(v,i){return out.indexOf(v)===i});
+}
+function todayStr(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Johannesburg"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+function timeStr(ms){try{return new Intl.DateTimeFormat("en-ZA",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Johannesburg"}).format(new Date(ms))}catch(e){return new Date(ms).toLocaleString()}}
+function dateStr(s){try{return new Intl.DateTimeFormat("en-ZA",{day:"numeric",month:"short",year:"numeric"}).format(new Date(s+"T12:00:00"))}catch(e){return s}}
+function propName(k){return (DB.props[k]&&DB.props[k].name)||k||""}
 
 /* ---------- CART ---------- */
-var cart={},slip={table:"",notes:""};
-var STORE="one-lounge-slip";
-function load(){try{var r=localStorage.getItem(STORE);if(!r)return;var o=JSON.parse(r);if(o&&o.cart){Object.keys(o.cart).forEach(function(k){if(ITEMS[k]&&o.cart[k]>0)cart[k]=Math.min(99,o.cart[k]|0)})}slip.table=String(o.table||"").slice(0,8);slip.notes=String(o.notes||"").slice(0,400)}catch(e){}}
-function save(){try{localStorage.setItem(STORE,JSON.stringify({cart:cart,table:slip.table,notes:slip.notes}))}catch(e){}}
-function totals(){var n=0,t=0;Object.keys(cart).forEach(function(k){n+=cart[k];t+=cart[k]*ITEMS[k].price});return {n:n,t:t}}
+function sig(k,opts){return k+"~"+opts.join("|")}
+function lineFor(k,opts){var s=sig(k,opts);for(var i=0;i<cart.length;i++){if(sig(cart[i].k,cart[i].opts)===s)return cart[i]}return null}
+function addLine(k,opts,q){var f=lineFor(k,opts);if(f)f.q=Math.min(99,f.q+q);else cart.push({id:"l"+(++lineSeq),k:k,opts:opts,q:Math.min(99,q)})}
+function qtyOf(k){var n=0;cart.forEach(function(l){if(l.k===k)n+=l.q});return n}
+function totals(){var n=0,t=0;cart.forEach(function(l){n+=l.q;t+=l.q*ITEMS[l.k].price});return {n:n,t:t}}
+function hasAlc(){return cart.some(function(l){return ITEMS[l.k].alc})}
+function lines(){return cart.map(function(l){return {id:l.id,k:l.k,q:l.q,opts:l.opts,it:ITEMS[l.k]}})}
 function ctl(k){
-  var q=cart[k]||0,it=ITEMS[k];
-  var nm=esc(it.name+(it.variant?" "+it.variant:""));
-  if(!q)return '<button class="add" type="button" data-act="inc" data-key="'+k+'" aria-label="Add '+nm+' to order">Add</button>';
-  return '<div class="step"><button type="button" data-act="dec" data-key="'+k+'" aria-label="Remove one '+nm+'">&minus;</button><output aria-label="Quantity of '+nm+'">'+q+'</output><button type="button" data-act="inc" data-key="'+k+'" aria-label="Add one more '+nm+'">+</button></div>';
+  var it=ITEMS[k],nm=esc(it.name+(it.variant?" "+it.variant:""));
+  if(it.opts.length){var n=qtyOf(k);return '<button class="add" type="button" data-act="opt" data-k="'+k+'" aria-label="Choose options for '+nm+'">'+(n?'Add <small>('+n+')</small>':'Choose')+'</button>'}
+  var l=lineFor(k,[]),q=l?l.q:0;
+  if(!q)return '<button class="add" type="button" data-act="inc" data-k="'+k+'" aria-label="Add '+nm+' to order">Add</button>';
+  return '<div class="step"><button type="button" data-act="dec" data-k="'+k+'" aria-label="Remove one '+nm+'">&minus;</button><output aria-label="Quantity of '+nm+'">'+q+'</output><button type="button" data-act="inc" data-k="'+k+'" aria-label="Add one more '+nm+'">+</button></div>';
 }
-function change(k,d){
-  var q=clamp((cart[k]||0)+d,0,99);
-  if(q)cart[k]=q;else delete cart[k];
-  $$('[data-ctl="'+k+'"]').forEach(function(el){el.innerHTML=ctl(k)});
-  refreshBars();save();
-  if(!$("#sheet").hidden)renderSheet(true);
+function refreshCtl(k){$$('[data-ctl="'+k+'"]').forEach(function(el){el.innerHTML=ctl(k)})}
+function afterCart(k){
+  if(k)refreshCtl(k);
+  refreshBars();persist();
+  if(!$("#sheet").hidden&&sheetMode==="edit")renderSheet(true);
 }
+function changeSimple(k,d){
+  var l=lineFor(k,[]);
+  if(!l){if(d>0)addLine(k,[],1)}
+  else{l.q=clamp(l.q+d,0,99);if(!l.q)cart.splice(cart.indexOf(l),1)}
+  afterCart(k);
+}
+function changeLine(id,d){
+  var l=null;cart.forEach(function(x){if(x.id===id)l=x});if(!l)return;
+  var k=l.k;l.q=clamp(l.q+d,0,99);if(!l.q)cart.splice(cart.indexOf(l),1);
+  afterCart(k);
+}
+function clearCart(){var ks={};cart.forEach(function(l){ks[l.k]=1});cart.length=0;Object.keys(ks).forEach(refreshCtl);slip.notes="";refreshBars();persist()}
 function refreshBars(){
   var t=totals();
-  $("#sbCount").textContent=t.n?(t.n+(t.n===1?" item":" items")+" on your slip"):"Table order slip";
+  $("#sbCount").textContent=t.n?(t.n+(t.n===1?" item":" items")+" on your slip"):"Order slip";
   $("#sbTotal").textContent=money(t.t);
   var b=$("#navBadge");b.hidden=!t.n;b.textContent=t.n;
 }
 
 /* ---------- MENU RENDER ---------- */
 var state={menu:"food",cat:"all",q:""};
-function cats(){return state.menu==="food"?FOOD_CATS:DRINK_CATS}
 function renderPills(){
-  $("#pills").innerHTML=cats().map(function(c){return '<button class="pill" type="button" data-cat="'+c[0]+'" aria-pressed="'+(state.cat===c[0])+'">'+esc(c[1])+'</button>'}).join("");
+  $("#pills").innerHTML=CATS[state.menu].map(function(c){return '<button class="pill" type="button" data-cat="'+c[0]+'" aria-pressed="'+(state.cat===c[0])+'">'+esc(c[1])+'</button>'}).join("");
 }
 function renderMenu(){
-  var list=state.menu==="food"?FOOD:DRINKS;
-  var q=state.q.trim().toLowerCase(),shown=0,html="";
+  var list=LISTS[state.menu];
+  var q=state.q.trim().toLowerCase(),shown=0,html="",secs=0;
   list.forEach(function(sec){
     if(state.cat!=="all"&&sec.cat!==state.cat)return;
-    var rows=sec.rows.filter(function(r){return !q||(r.name+" "+r.desc+" "+sec.title).toLowerCase().indexOf(q)>-1});
-    if(!rows.length)return;
-    shown+=rows.length;
-    html+='<section class="msec"><h3>'+esc(sec.title)+'</h3>'+(sec.note?'<p class="note">'+esc(sec.note)+'</p>':'')+'<ul class="items">'+rows.map(function(r){
-      return '<li class="it"><div><h4>'+esc(r.name)+'</h4>'+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+'</div><div class="it-buy">'+r.vs.map(function(v){
-        return '<div class="vrow">'+(v.label?'<span class="vlab">'+esc(v.label)+'</span>':'')+'<span class="price">'+money(v.price)+'</span><span data-ctl="'+v.k+'">'+ctl(v.k)+'</span></div>';
+    var rows=sec.rows.filter(function(r){return !DB.hide[r.id]&&(!q||(r.name+" "+r.desc+" "+sec.title).toLowerCase().indexOf(q)>-1)});
+    if(!rows.length&&(q||sec.items.length))return;
+    shown+=rows.length;secs++;
+    html+='<section class="msec"><h3>'+esc(sec.title)+(sec.alc?AGE:'')+'</h3>'+(sec.note?'<p class="note">'+esc(sec.note)+'</p>':'');
+    if(rows.length)html+='<ul class="items">'+rows.map(function(r){
+      return '<li class="it"><div><h4>'+esc(r.name)+'</h4>'+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+(r.opts.length?'<p style="color:var(--gold);font-size:.78rem;letter-spacing:.06em">Choose: '+esc(r.opts.map(function(g){return g.name.toLowerCase()}).join(", "))+'</p>':'')+'</div><div class="it-buy">'+r.vs.map(function(v){
+        return '<div class="vrow">'+(v.label?'<span class="vlab">'+esc(v.label)+'</span>':'')+'<span class="price">'+money(ITEMS[v.k].price)+'</span><span data-ctl="'+v.k+'">'+ctl(v.k)+'</span></div>';
       }).join("")+'</div></li>';
-    }).join("")+'</ul></section>';
+    }).join("")+'</ul>';
+    html+='</section>';
   });
-  if(!shown)html='<div class="empty"><b>Nothing matches that</b>Try a different word, or clear the search to see the whole menu.</div>';
+  if(!secs)html='<div class="empty"><b>Nothing matches that</b>Try a different word, or clear the search to see the whole menu.</div>';
   $("#mpanel").innerHTML=html;
-  $("#count").textContent=shown?("Showing "+shown+(shown===1?" item":" items")):"No items found";
+  $("#count").textContent=shown?("Showing "+shown+(shown===1?" item":" items")):(secs?"":"No items found");
   $("#qclear").hidden=!state.q;
-  $("#mfoot").textContent=state.menu==="food"
-    ?"All our dishes are freshly crafted to order using premium, locally sourced ingredients. Please notify your server of any food allergies or dietary requirements before ordering, as our kitchen processes nuts, dairy, gluten, and seafood."
-    :"Please drink responsibly. Prices are in South African rand (ZAR). Where a drink has both, choose Bottle or Shot.";
+  $("#mfoot").innerHTML=state.menu==="food"
+    ?"All our dishes are freshly crafted to order using premium, locally sourced ingredients. Please notify your server of any food allergies or dietary requirements before ordering, as our kitchen processes nuts, dairy, gluten, and seafood. Pictures are for illustrative purposes."
+    :(state.menu==="drinks"
+      ?AGE+' &nbsp;No under 18s. Please drink responsibly. Prices are in South African rand (ZAR). Where a drink has both, choose Bottle or Shot. Pictures are for illustrative purposes.'
+      :AGE+' &nbsp;Cocktails are for guests 18 and over. Mocktails are alcohol-free. Please drink responsibly. Pictures are for illustrative purposes.');
 }
 function setMenu(m,keepCat){
   state.menu=m;if(!keepCat)state.cat="all";
-  $("#tabFood").setAttribute("aria-selected",m==="food");
-  $("#tabDrinks").setAttribute("aria-selected",m==="drinks");
-  $("#mpanel").setAttribute("aria-labelledby",m==="food"?"tabFood":"tabDrinks");
+  [["food","tabFood"],["drinks","tabDrinks"],["cocktails","tabCocktails"]].forEach(function(p){$("#"+p[1]).setAttribute("aria-selected",m===p[0])});
+  $("#mpanel").setAttribute("aria-labelledby",m==="food"?"tabFood":(m==="drinks"?"tabDrinks":"tabCocktails"));
   $("#bgFood").classList.toggle("on",m==="food");
-  $("#bgDrinks").classList.toggle("on",m==="drinks");
+  $("#bgDrinks").classList.toggle("on",m!=="food");
   renderPills();renderMenu();
 }
 
-/* ---------- SLIP SHEET ---------- */
+/* ---------- OPTIONS MODAL ---------- */
+var optState=null;
+function openOpt(k){
+  var it=ITEMS[k];
+  optState={k:k,sel:it.opts.map(function(){return []}),q:1};
+  renderOpt();
+  $("#opt").hidden=false;syncLock();lastFocus=document.activeElement;
+  var f=$("#optCard input");if(f)f.focus();
+}
+function renderOpt(){
+  var it=ITEMS[optState.k],h="";
+  h+='<header><div><h2 id="optTitle">'+esc(it.name)+(it.variant?' · '+esc(it.variant):'')+'</h2><p>'+money(it.price)+'</p></div><button class="iconbtn" type="button" data-close="opt" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></header>';
+  it.opts.forEach(function(g,gi){
+    var type=g.max===1?"radio":"checkbox";
+    h+='<fieldset class="og"><legend>'+esc(g.name)+'<small>Choose '+(g.min===g.max?g.min:'up to '+g.max)+'</small></legend>';
+    g.choices.forEach(function(c,ci){h+='<label class="oc"><input type="'+type+'" name="og'+gi+'" data-og="'+gi+'" data-oc="'+ci+'"><span>'+esc(c)+'</span></label>'});
+    h+='</fieldset>';
+  });
+  h+='<div class="mfoot2"><div class="step" id="optQty"><button type="button" data-oq="-1" aria-label="Fewer">&minus;</button><output id="optQ">1</output><button type="button" data-oq="1" aria-label="More">+</button></div><button class="btn btn-gold" type="button" id="optAdd" disabled>Add to order</button></div>';
+  $("#optCard").innerHTML=h;
+  syncOpt();
+}
+function optValid(){var it=ITEMS[optState.k];return it.opts.every(function(g,gi){return optState.sel[gi].length>=g.min})}
+function syncOpt(){
+  var it=ITEMS[optState.k];
+  it.opts.forEach(function(g,gi){
+    var full=optState.sel[gi].length>=g.max&&g.max>1;
+    $$('#optCard input[data-og="'+gi+'"]').forEach(function(inp){inp.disabled=full&&!inp.checked});
+  });
+  var ok=optValid();
+  $("#optAdd").disabled=!ok;
+  $("#optAdd").textContent="Add "+optState.q+" · "+money(it.price*optState.q);
+  $("#optQ").textContent=optState.q;
+}
+function pickOpt(inp){
+  var gi=+inp.getAttribute("data-og"),ci=+inp.getAttribute("data-oc"),g=ITEMS[optState.k].opts[gi],name=g.choices[ci];
+  var s=optState.sel[gi];
+  if(g.max===1){optState.sel[gi]=[name]}
+  else{var ix=s.indexOf(name);if(inp.checked){if(ix<0&&s.length<g.max)s.push(name)}else if(ix>-1)s.splice(ix,1)}
+  syncOpt();
+}
+function confirmOpt(){
+  if(!optValid())return;
+  var it=ITEMS[optState.k],flat=[];
+  it.opts.forEach(function(g,gi){flat=flat.concat(optState.sel[gi])});
+  addLine(optState.k,flat,optState.q);
+  var k=optState.k;closeLayer("opt");afterCart(k);toast("Added to your order");
+}
+
+/* ---------- ORDER SLIP SHEET ---------- */
 var sheetMode="edit",lastFocus=null,clearArm=false,clearT;
-function lines(){return Object.keys(cart).map(function(k){return {k:k,q:cart[k],it:ITEMS[k]}})}
-function waText(){
-  var t=totals(),L=["*Table order – ONE Restaurant | Lounge*"];
-  if(slip.table)L.push("Table: "+slip.table);
+function payLabel(p){return p==="card"?"Card (speedpoint)":(p==="cash"?"Cash":"")}
+function statusLabel(s){return s==="served"?"Served":(s==="completed"?"Completed":"Sent to staff")}
+function findOrder(id){for(var i=0;i<DB.orders.length;i++){if(DB.orders[i].id===id)return DB.orders[i]}return null}
+function tableList(){return expand(DB.tables)}
+function roomList(p){return DB.props[p]?expand(DB.props[p].rooms):[]}
+function optionsHTML(list,sel,ph){return '<option value="">'+esc(ph)+'</option>'+list.map(function(v){return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(v)+'</option>'}).join("")}
+function validate(){
+  var e=[];
+  if(!slip.loc)e.push("Choose Restaurant or Rooms.");
+  if(slip.loc==="restaurant"&&tableList().indexOf(slip.table)<0)e.push("Choose your table number.");
+  if(slip.loc==="rooms"){
+    if(!slip.prop||!DB.props[slip.prop])e.push("Choose Cavendish Lodge or One Guest House.");
+    else if(roomList(slip.prop).indexOf(slip.room)<0)e.push("Choose your room number.");
+  }
+  if(!slip.name.trim())e.push("Enter your name.");
+  if(!slip.pay)e.push("Choose how you will pay: cash or card.");
+  return e;
+}
+function waOrderText(o){
+  var L=["*New order No. "+pad(o.no)+" – ONE Restaurant | Lounge*"];
+  L.push("Where: "+(o.loc==="restaurant"?"Restaurant – Table "+o.place:o.propName+" – Room "+o.place));
+  L.push("Name: "+o.name);
+  L.push("Payment: "+payLabel(o.pay));
   L.push("");
-  lines().forEach(function(l){L.push(l.q+" × "+l.it.name+(l.it.variant?" ("+l.it.variant+")":"")+" – "+money(l.q*l.it.price))});
-  if(slip.notes.trim()){L.push("");L.push("Notes: "+slip.notes.trim())}
-  L.push("");L.push("Total: "+money(t.t));
+  o.items.forEach(function(l){L.push(l.q+" × "+l.n+(l.v?" ("+l.v+")":"")+(l.o&&l.o.length?" ["+l.o.join(", ")+"]":"")+" – "+money(l.q*l.p))});
+  if(o.notes){L.push("");L.push("Notes: "+o.notes)}
+  L.push("");L.push("Total: "+money(o.total));
+  if(o.items.some(function(i){return i.a}))L.push("(Includes alcohol – 18+ only)");
   return L.join("\n");
 }
-function nowStr(){try{return new Intl.DateTimeFormat("en-ZA",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Johannesburg"}).format(new Date())}catch(e){return new Date().toLocaleString()}}
+function waLink(o){return "https://wa.me/"+WA+"?text="+encodeURIComponent(waOrderText(o))}
+function paperHTML(o){
+  var label=o.loc==="restaurant"?'<small>Table</small>'+esc(o.place):'<small>'+esc(o.propName)+' · Room</small>'+esc(o.place);
+  var alc=o.items.some(function(i){return i.a});
+  var h='<div class="paper"><div class="pl"><img src="img/logo.png" alt="ONE Restaurant | Lounge"><div class="tbl">'+label+'</div></div>';
+  h+='<div class="who"><div><small>Name</small><b>'+esc(o.name)+'</b></div><div><small>Order</small><b>No. '+pad(o.no)+'</b></div><div><small>Payment</small><b>'+payLabel(o.pay)+'</b></div><div><small>Status</small><span class="st">'+statusLabel(o.status)+'</span></div></div>';
+  h+='<ul>'+o.items.map(function(l){
+    return '<li><span class="q">'+l.q+'×</span><span>'+esc(l.n)+(l.v?'<small>'+esc(l.v)+'</small>':'')+(l.o&&l.o.length?'<span class="opt">'+esc(l.o.join(" · "))+'</span>':'')+'</span><span class="a">'+money(l.q*l.p)+'</span></li>';
+  }).join("")+'</ul>';
+  if(o.notes)h+='<div class="nt"><b>Dietary / kitchen notes</b>'+esc(o.notes).replace(/\n/g,"<br>")+'</div>';
+  h+='<div class="tt"><span>Total</span><b>'+money(o.total)+'</b></div><p class="meta">'+o.count+(o.count===1?' item':' items')+' · '+esc(timeStr(o.time))+'</p>';
+  if(alc)h+='<p class="alc">No under 18s. Please drink responsibly.</p>';
+  return h+'</div>';
+}
 function renderSheet(keepFocus){
-  var t=totals(),L=lines(),p=$("#panel"),h="";
-  var ae=document.activeElement,fid=ae&&ae.id,fk=ae&&ae.getAttribute&&ae.getAttribute("data-key"),fa=ae&&ae.getAttribute&&ae.getAttribute("data-act");
+  var p=$("#panel"),h="",t=totals(),L=lines();
+  var ae=document.activeElement,fid=ae&&ae.id,fl=ae&&ae.getAttribute&&ae.getAttribute("data-line"),fk=ae&&ae.getAttribute&&ae.getAttribute("data-act");
   var sTop=p.scrollTop;
-  if(sheetMode==="show"){
-    h+='<header><h2 id="sheetTitle">Show your waiter</h2><button class="iconbtn" type="button" data-sheet="close" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></header>';
-    h+='<div class="paper"><div class="pl"><img src="img/logo.png" alt="ONE Restaurant | Lounge"><div class="tbl"><small>Table</small>'+esc(slip.table||"—")+'</div></div><ul>'+L.map(function(l){
-      return '<li><span class="q">'+l.q+'×</span><span>'+esc(l.it.name)+(l.it.variant?'<small>'+esc(l.it.variant)+'</small>':'')+'</span><span class="a">'+money(l.q*l.it.price)+'</span></li>';
-    }).join("")+'</ul>'+(slip.notes.trim()?'<div class="nt"><b>Dietary / kitchen notes</b>'+esc(slip.notes.trim()).replace(/\n/g,"<br>")+'</div>':'')+'<div class="tt"><span>Total</span><b>'+money(t.t)+'</b></div><p class="meta">'+t.n+(t.n===1?' item':' items')+' · '+esc(nowStr())+'</p></div>';
-    h+='<div class="acts"><button class="btn btn-ghost" type="button" data-sheet="edit">Edit order</button><a class="btn wa" id="waLink" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText())+'"><svg class="ico"><use href="#i-wa"/></svg>Send via WhatsApp</a></div>';
+  if(sheetMode==="sent"||sheetMode==="last"){
+    var o=findOrder(DB.lastOrder);
+    h+='<header><h2 id="sheetTitle">Show your waiter</h2><button class="iconbtn" type="button" data-close="sheet" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></header>';
+    if(o){
+      if(sheetMode==="sent")h+='<div class="ok">Your order has been sent to our team. Show this slip to your waiter. If WhatsApp did not open, tap the green button below to send it to ONE on WhatsApp.</div>';
+      h+=paperHTML(o);
+      h+='<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(o)+'"><svg class="ico"><use href="#i-wa"/></svg>Send order on WhatsApp</a>';
+    }
+    h+='<div class="acts"><button class="btn btn-gold" type="button" data-sheet="new">'+(sheetMode==="sent"?'Place another order':'Start a new order')+'</button><button class="btn btn-ghost" type="button" data-close="sheet">Close</button></div>';
   }else{
-    h+='<header><h2 id="sheetTitle">Table Order Slip</h2><button class="iconbtn" type="button" data-sheet="close" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></header>';
+    h+='<header><h2 id="sheetTitle">Order Slip</h2><button class="iconbtn" type="button" data-close="sheet" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></header>';
     if(!L.length){
       h+='<div class="emptyslip"><p>Your slip is empty.</p><p style="margin-top:6px">Add dishes and drinks from the menu and they will appear here.</p></div>';
-      h+='<div class="acts"><button class="btn btn-gold" type="button" data-sheet="close">Back to the menu</button></div>';
+      h+='<div class="acts">'+(DB.lastOrder&&findOrder(DB.lastOrder)?'<button class="btn btn-ghost" type="button" data-sheet="last">Show last order slip</button>':'')+'<button class="btn btn-gold" type="button" data-close="sheet">Back to the menu</button></div>';
     }else{
-      h+='<div class="field"><label for="slipTable">Table number</label><input id="slipTable" type="text" inputmode="text" maxlength="8" autocomplete="off" placeholder="e.g. 12" value="'+esc(slip.table)+'"></div>';
+      h+='<div class="field"><label>Where are you?</label><div class="segn" role="group" aria-label="Where are you"><button type="button" data-loc="restaurant" aria-pressed="'+(slip.loc==="restaurant")+'">Restaurant</button><button type="button" data-loc="rooms" aria-pressed="'+(slip.loc==="rooms")+'">Rooms</button></div></div>';
+      if(slip.loc==="restaurant"){
+        h+='<div class="field"><label for="slipTable">Table number</label><select id="slipTable">'+optionsHTML(tableList(),slip.table,"Choose your table")+'</select></div>';
+      }
+      if(slip.loc==="rooms"){
+        h+='<div class="field"><label>Property</label><div class="segn" role="group" aria-label="Property"><button type="button" data-prop="cav" aria-pressed="'+(slip.prop==="cav")+'">'+esc(propName("cav"))+'</button><button type="button" data-prop="ogh" aria-pressed="'+(slip.prop==="ogh")+'">'+esc(propName("ogh"))+'</button></div></div>';
+        if(slip.prop)h+='<div class="field"><label for="slipRoom">Room number</label><select id="slipRoom">'+optionsHTML(roomList(slip.prop),slip.room,"Choose your room")+'</select></div>';
+      }
+      h+='<div class="field"><label for="slipName">Your name</label><input id="slipName" type="text" maxlength="40" autocomplete="name" placeholder="So the waiter knows whose order it is" value="'+esc(slip.name)+'"></div>';
       h+='<ul class="lines">'+L.map(function(l){
         var nm=esc(l.it.name+(l.it.variant?" "+l.it.variant:""));
-        return '<li><div><span class="nm">'+esc(l.it.name)+'</span>'+(l.it.variant?'<span class="vr">'+esc(l.it.variant)+'</span>':'')+'</div><span class="lp">'+money(l.it.price)+' each · '+money(l.q*l.it.price)+'</span><div class="step"><button type="button" data-act="dec" data-key="'+l.k+'" aria-label="Remove one '+nm+'">&minus;</button><output>'+l.q+'</output><button type="button" data-act="inc" data-key="'+l.k+'" aria-label="Add one more '+nm+'">+</button></div></li>';
+        return '<li><div><span class="nm">'+esc(l.it.name)+'</span>'+(l.it.variant?'<span class="vr">'+esc(l.it.variant)+'</span>':'')+(l.opts.length?'<span class="opt">'+esc(l.opts.join(" · "))+'</span>':'')+'</div><span class="lp">'+money(l.it.price)+' each · '+money(l.q*l.it.price)+'</span><div class="step"><button type="button" data-act="ldec" data-line="'+l.id+'" aria-label="Remove one '+nm+'">&minus;</button><output>'+l.q+'</output><button type="button" data-act="linc" data-line="'+l.id+'" aria-label="Add one more '+nm+'">+</button></div></li>';
       }).join("")+'</ul>';
       h+='<div class="field"><label for="slipNotes">Dietary / kitchen notes</label><textarea id="slipNotes" rows="3" maxlength="400" placeholder="Allergies, how you like it cooked, anything the kitchen should know">'+esc(slip.notes)+'</textarea></div>';
+      h+='<div class="field"><label>How will you pay?</label><div class="segn" role="group" aria-label="Payment"><button type="button" data-pay="cash" aria-pressed="'+(slip.pay==="cash")+'">Cash</button><button type="button" data-pay="card" aria-pressed="'+(slip.pay==="card")+'">Card (speedpoint)</button></div><p class="meta" style="margin-top:8px;font-size:.8rem;color:var(--muted)">Card: your waiter brings the speedpoint. Cash: hand it to your waiter.</p></div>';
+      if(hasAlc())h+='<div class="alcnote">'+AGE+'<span><b>No under 18s.</b> Please drink responsibly.</span></div>';
       h+='<div class="total"><span>'+t.n+(t.n===1?' item':' items')+' · Total</span><b>'+money(t.t)+'</b></div>';
-      h+='<div class="acts"><button class="btn btn-gold" type="button" data-sheet="show">Show to waiter</button><a class="btn wa" id="waLink" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText())+'"><svg class="ico"><use href="#i-wa"/></svg>Send via WhatsApp</a><button class="btn btn-ghost danger" type="button" data-sheet="clear" id="clearBtn">'+(clearArm?'Tap again to clear':'Clear order')+'</button></div>';
+      if(slip.tried){var er=validate();if(er.length)h+='<div class="err" role="alert">Please check:<ul>'+er.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}
+      h+='<div class="acts"><button class="btn btn-gold" type="button" data-sheet="send">Send order &amp; show slip</button><button class="btn btn-ghost danger" type="button" data-sheet="clear" id="clearBtn">'+(clearArm?'Tap again to clear':'Clear order')+'</button></div>';
     }
   }
   p.innerHTML=h;
   p.scrollTop=sTop;
   if(keepFocus){
     var el=fid?document.getElementById(fid):null;
-    if(!el&&fk)el=p.querySelector('[data-key="'+fk+'"][data-act="'+fa+'"]');
-    if(!el)el=p.querySelector("[data-sheet=close]");
+    if(!el&&fl)el=p.querySelector('[data-line="'+fl+'"][data-act="'+fk+'"]');
+    if(!el)el=p.querySelector("[data-close=sheet]");
     if(el)el.focus();
   }
 }
 function openSheet(mode){
   sheetMode=mode||"edit";clearArm=false;lastFocus=document.activeElement;
-  $("#sheet").hidden=false;renderSheet();
-  var f=$("#panel [data-sheet=close]");if(f)f.focus();
-  document.body.style.overflow="hidden";
+  slip.tried=false;
+  $("#sheet").hidden=false;renderSheet();syncLock();
+  var f=$("#panel [data-close=sheet]");if(f)f.focus();
 }
-function closeSheet(){
-  $("#sheet").hidden=true;document.body.style.overflow="";
-  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+function sendOrder(){
+  var er=validate();
+  if(er.length||!cart.length){slip.tried=true;renderSheet(true);return}
+  var t=totals();
+  DB.seq=(DB.seq||0)+1;
+  var o={id:"o"+Date.now()+"_"+DB.seq,no:DB.seq,time:Date.now(),loc:slip.loc,prop:slip.loc==="rooms"?slip.prop:"",propName:slip.loc==="rooms"?propName(slip.prop):"",place:slip.loc==="restaurant"?slip.table:slip.room,name:slip.name.trim(),pay:slip.pay,notes:slip.notes.trim(),total:t.t,count:t.n,status:"new",
+    items:lines().map(function(l){return {n:l.it.name,v:l.it.variant,o:l.opts,q:l.q,p:l.it.price,a:l.it.alc}})};
+  DB.orders.unshift(o);DB.lastOrder=o.id;
+  clearCart();slip.tried=false;persist();
+  sheetMode="sent";renderSheet();
+  var c=$("#panel [data-close=sheet]");if(c)c.focus();
+  try{window.open(waLink(o),"_blank","noopener")}catch(e){}
 }
 
-/* ---------- ROUTING ---------- */
-var SECTIONS=["experience","poolside","culinary","visit"];
-var view="home";
-function showView(v){
-  if(v===view&&!(v==="menu"&&$("#view-menu").hidden)&&!(v==="home"&&$("#view-home").hidden))return false;
-  view=v;
-  $("#view-home").hidden=v!=="home";
-  $("#view-menu").hidden=v!=="menu";
-  root.setAttribute("data-view",v);
-  window.scrollTo(0,0);
-  return true;
+/* ---------- STATIC CONTENT ---------- */
+var EXPLORE=[
+ ["restaurant","Restaurant & Lounge","Flame-grilled food, a stocked bar and a poolside lounge.","dining-1.jpg",false],
+ ["accommodation","Accommodation","Cavendish Lodge and One Guest House.","pool-day-1.jpg",true],
+ ["events","Conference & Events","Conferences, birthdays, showers, proposals and more.","dining-neon.jpg",true],
+ ["entertainment","Entertainment","A DJ stage, pool lights and a late lounge.","dj-booth.jpg",false],
+ ["specials","Specials & Promotions","Offers from the kitchen and the bar.","burger-portrait.jpg",false],
+ ["menu","Menu to Order","Order to your table or your room.","ribs-plate.jpg",false]
+];
+var OCC=[
+ ["Birthday parties","Gather your people by the pool, with food and drinks from ONE's kitchen and bar.","pool-night.jpg","Birthday party"],
+ ["Anniversaries","An intimate dinner or a full celebration, hosted with care.","dining-neon.jpg","Anniversary"],
+ ["Baby & bridal showers","A bright, relaxed setting for your guests and your day.","pool-day-2.jpg","Baby or bridal shower"],
+ ["Graduations","Celebrate the milestone with family and friends over a long lunch.","dining-1.jpg","Graduation"],
+ ["Proposals","Dusk by the pool, string lights and a moment to remember.","v-poolside.jpg","Proposal"],
+ ["Corporate & private functions","Launches, team days and private functions.","hero-lounge-pool.jpg","Event enquiry"]
+];
+var STAYS=[
+ {key:"cav",img:"hero-lounge-pool.jpg",text:"Stay with ONE and order food and drinks straight to your room. Room types, rates and photos will be added here."},
+ {key:"ogh",img:"pool-day-2.jpg",text:"Stay with ONE and order food and drinks straight to your room. Room types, rates and photos will be added here."}
+];
+var BUFFET=[["platter-wicker.jpg","Sharing platters"],["platter-paper.jpg","Grill platters"],["platter-close.jpg","Flame-grilled"],["pap-grill.jpg","Pap & grill"]];
+var GAL=[["hero-dining.jpg","Dining room","venue"],["hero-bar.jpg","The bar","venue"],["dining-neon.jpg","The ONE wall","venue"],["dining-1.jpg","Restaurant floor","venue"],["dj-booth.jpg","DJ stage","venue"],["pool-day-1.jpg","Poolside deck","pool"],["pool-day-2.jpg","Pool and waterfall","pool"],["pool-night.jpg","Evenings at ONE","pool"],["v-poolside.jpg","Terrace at dusk","pool"],["hero-lounge-pool.jpg","Waterfall lounge","pool"],["burger-portrait.jpg","Gourmet burger","food"],["ribs-plate.jpg","Lamb ribs","food"],["platter-board.jpg","Shisanyama platter","food"],["hake.jpg","Fresh hake","food"],["chicken-platter.jpg","Chicken platter","food"],["martell-tray.jpg","Cognac","drinks"],["tequila-pour.jpg","Cocktails","drinks"],["bottles-row.jpg","Bottle service","drinks"]];
+var GAL_CATS=[["all","All"],["venue","Venue"],["pool","Poolside"],["food","Food"],["drinks","Drinks"]];
+var galCat="all";
+var SPIMGS=[["ribs-plate.jpg","Lamb ribs"],["burger-portrait.jpg","Burger"],["chicken-platter.jpg","Chicken platter"],["platter-board.jpg","Shisanyama platter"],["hake.jpg","Hake"],["lamb-glaze.jpg","Lamb chops"],["bottles-row.jpg","Bottles"],["martell-tray.jpg","Cognac"],["tequila-pour.jpg","Cocktails"],["pool-night.jpg","Pool at night"]];
+
+function arrow(){return '<svg class="ico"><use href="#i-arrow"/></svg>'}
+function renderStatic(){
+  $("#exploreMount").innerHTML=EXPLORE.map(function(e,i){
+    return '<a class="space rv" href="#'+e[0]+'" style="--d:'+((i%3)*.1)+'s"><img data-px=".05" src="img/'+e[3]+'" alt="" loading="lazy" decoding="async">'+'<div class="cp"><h3>'+esc(e[1])+'</h3><p>'+esc(e[2])+'</p><span class="go">Explore '+arrow()+'</span></div></a>';
+  }).join("");
+  $("#occMount").innerHTML=OCC.map(function(o,i){
+    return '<article class="space rv" style="--d:'+((i%3)*.1)+'s"><img data-px=".05" src="img/'+o[2]+'" alt="" loading="lazy" decoding="async"><div class="cp"><h3>'+esc(o[0])+'</h3><p>'+esc(o[1])+'</p><button class="btn btn-ghost" type="button" data-enq="'+esc(o[3])+'">Enquire</button></div></article>';
+  }).join("");
+  $("#buffetMount").innerHTML=BUFFET.map(function(b,i){
+    return '<figure class="tile rv" style="margin:0;--d:'+(i*.08)+'s"><img src="img/'+b[0]+'" alt="" loading="lazy" decoding="async"><span>'+esc(b[1])+'</span></figure>';
+  }).join("");
+  $("#cockMount").innerHTML=COCKTAILS[0].rows.map(function(r){return '<li>'+esc(r.name)+' <b>'+money(ITEMS[r.vs[0].k].price)+'</b></li>'}).join("");
+  renderStays();
+  $("#galPills").innerHTML=GAL_CATS.map(function(c){return '<button class="pill" type="button" data-gf="'+c[0]+'" aria-pressed="'+(galCat===c[0])+'">'+esc(c[1])+'</button>'}).join("");
+  $("#galMount").innerHTML=GAL.map(function(g,i){
+    return '<figure data-g="'+g[2]+'" role="button" tabindex="0" aria-label="Open photo: '+esc(g[1])+'"><img src="img/'+g[0]+'" alt="'+esc(g[1])+'" loading="lazy" decoding="async"><figcaption>'+esc(g[1])+'</figcaption></figure>';
+  }).join("");
+  $$("[data-mount=visit]").forEach(function(el){el.innerHTML=visitHTML()});
+  markToday();
 }
+function renderStays(){
+  $("#propMount").innerHTML=STAYS.map(function(s,i){
+    var n=propName(s.key);
+    return '<article class="glass prop rv" style="--d:'+(i*.1)+'s"><div class="ph"><img src="img/'+s.img+'" alt="" loading="lazy" decoding="async"></div><div class="bd2"><h3>'+esc(n)+'</h3><p>'+esc(s.text)+'</p><div class="tags"><span class="tag soon">Room types · coming soon</span><span class="tag soon">Rates · coming soon</span><span class="tag">Order to your room</span><span class="tag">Enquire to book</span></div><div class="cta-row"><button class="btn btn-gold" type="button" data-enq="Accommodation – '+esc(n)+'">Enquire</button><a class="btn btn-ghost" href="#menu" data-preset="rooms|'+s.key+'">Order to this property</a></div></div></article>';
+  }).join("");
+}
+function visitHTML(){
+  var rows=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(function(d){
+    return d==="Monday"?'<tr data-day="Monday"><th scope="row">Monday</th><td>7:00 AM – 11:00 AM<small>Breakfast only</small></td></tr>'
+      :'<tr data-day="'+d+'"><th scope="row">'+d+'</th><td>7:00 AM – 11:00 AM <small>Breakfast</small>12:00 PM – 10:00 PM <small>Lunch &amp; dinner</small></td></tr>';
+  }).join("");
+  return '<div class="visit-grid"><div class="glass rv"><h3>Opening hours</h3><table class="hours" aria-label="Opening hours"><tbody>'+rows+'</tbody></table><p class="notice"><b>Late lounge</b>The bar and poolside lounge stay open after dinner service.</p></div>'
+   +'<div class="glass rv" style="--d:.1s"><h3>Find us</h3><div class="rating"><b>4.2</b><span class="stack" style="gap:2px" aria-hidden="true"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico" style="opacity:.45"><use href="#i-star"/></svg></span><span class="sr">4.2 out of 5 stars</span></div>'
+   +'<address class="addr"><span>ONE Restaurant | Lounge</span><span>70 Alan Paton Road, 191 Esther Roberts Rd</span><span>Glenwood, Durban</span><span>KwaZulu-Natal, 4001</span></address>'
+   +'<div class="stack"><a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=70+Alan+Paton+Road%2C+Glenwood%2C+Durban%2C+4001" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Get directions</a><a class="btn btn-ghost" href="https://waze.com/ul?q=70%20Alan%20Paton%20Road%20Glenwood%20Durban" target="_blank" rel="noopener">Open in Waze</a></div>'
+   +'<div class="phone"><svg class="ico" style="color:var(--gold)"><use href="#i-phone"/></svg><span class="phoneTxt">065 079 3825</span><button class="iconbtn" type="button" data-copy="065 079 3825" aria-label="Copy phone number"><svg class="ico"><use href="#i-copy"/></svg></button><a class="iconbtn" href="https://wa.me/27650793825" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a></div>'
+   +'<p class="notice"><b>Culinary &amp; allergy notice</b>All our dishes are freshly crafted to order using premium, locally sourced ingredients. Please allow our kitchen team ample time to prepare your culinary experience. Please notify your server of any food allergies or dietary requirements before ordering, as our kitchen processes nuts, dairy, gluten, and seafood.</p></div></div>';
+}
+function markToday(){
+  var d="";try{d=new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:"Africa/Johannesburg"}).format(new Date())}catch(e){}
+  $$(".hours tr").forEach(function(tr){tr.classList.toggle("today",tr.getAttribute("data-day")===d)});
+}
+
+/* ---------- SPECIALS ---------- */
+function activeSpecials(){var t=todayStr();return DB.specials.filter(function(s){return s.active!==false&&(!s.until||s.until>=t)})}
+function spCard(s,i){
+  return '<article class="glass sp rv" style="--d:'+((i%3)*.08)+'s"><div class="ph"><img src="img/'+esc(s.img)+'" alt="" loading="lazy" decoding="async">'+(s.alc?AGE:'')+'</div><div class="bd2"><h3>'+esc(s.title)+'</h3>'+(s.price?'<p class="pr">'+esc(s.price)+(s.was?'<s>'+esc(s.was)+'</s>':'')+'</p>':'')+'<p>'+esc(s.text)+'</p>'+(s.until?'<p class="until">Until '+esc(dateStr(s.until))+'</p>':'')+(s.alc?'<p class="until">No under 18s · Drink responsibly</p>':'')+'<a class="go" href="#menu">Order on the menu '+arrow()+'</a></div></article>';
+}
+function renderSpecials(){
+  var a=activeSpecials();
+  $("#specMount").innerHTML=a.length?a.map(spCard).join(""):'<div class="glass nospecial" style="grid-column:1/-1"><b>New specials are on their way</b>Check back soon, or open the menu to order now.</div>';
+  observe($("#specMount"));
+}
+function renderTeaser(){
+  var a=activeSpecials().slice(0,3);
+  $("#teaser").innerHTML=a.length?a.map(spCard).join(""):'<div class="glass nospecial" style="grid-column:1/-1"><b>New specials are on their way</b>Check back soon.</div>';
+  observe($("#teaser"));
+}
+
+/* ---------- ENQUIRY ---------- */
+var ENQ_TYPES=["General enquiry","Accommodation enquiry","Accommodation – Cavendish Lodge","Accommodation – One Guest House","Conference enquiry","Event enquiry","Buffet enquiry","Birthday party","Anniversary","Baby or bridal shower","Graduation","Proposal"];
+var enqForm={type:"General enquiry",name:"",phone:"",email:"",date:"",guests:"",msg:""},enqDone=null,enqTried=false;
+function openEnq(type){
+  if(type)enqForm.type=type;
+  enqDone=null;enqTried=false;lastFocus=document.activeElement;
+  $("#enq").hidden=false;renderEnq();syncLock();
+  var f=$("#enqName");if(f)f.focus();
+}
+function renderEnq(){
+  var p=$("#enqPanel"),h="";
+  h+='<header><h2 id="enqTitle">Make an enquiry</h2><button class="iconbtn" type="button" data-close="enq" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></header>';
+  if(enqDone){
+    var wa="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello ONE, I have just sent an enquiry ("+enqDone.type+"). My name is "+enqDone.name+".");
+    h+='<div class="ok"><b style="display:block;font:500 1.4rem var(--display);color:var(--gold-hi);margin-bottom:4px">Thank you, '+esc(enqDone.name)+'.</b>We have your enquiry and will come back to you on '+esc(enqDone.phone)+'.</div>';
+    h+='<div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'"><svg class="ico"><use href="#i-wa"/></svg>Chat on WhatsApp</a><button class="btn btn-ghost" type="button" data-close="enq">Close</button></div>';
+  }else{
+    var types=ENQ_TYPES.slice();if(types.indexOf(enqForm.type)<0)types.unshift(enqForm.type);
+    h+='<div class="field"><label for="enqType">What is your enquiry about?</label><select id="enqType" data-ef="type">'+types.map(function(t){return '<option'+(t===enqForm.type?' selected':'')+'>'+esc(t)+'</option>'}).join("")+'</select></div>';
+    h+='<div class="field"><label for="enqName">Your name</label><input id="enqName" data-ef="name" type="text" autocomplete="name" value="'+esc(enqForm.name)+'"></div>';
+    h+='<div class="row2"><div class="field"><label for="enqPhone">Phone</label><input id="enqPhone" data-ef="phone" type="tel" autocomplete="tel" value="'+esc(enqForm.phone)+'"></div><div class="field"><label for="enqEmail">Email (optional)</label><input id="enqEmail" data-ef="email" type="email" autocomplete="email" value="'+esc(enqForm.email)+'"></div></div>';
+    h+='<div class="row2"><div class="field"><label for="enqDate">Preferred date</label><input id="enqDate" data-ef="date" type="date" value="'+esc(enqForm.date)+'"></div><div class="field"><label for="enqGuests">Guests</label><input id="enqGuests" data-ef="guests" type="number" min="1" inputmode="numeric" value="'+esc(enqForm.guests)+'"></div></div>';
+    h+='<div class="field"><label for="enqMsg">Message</label><textarea id="enqMsg" data-ef="msg" rows="4" placeholder="Tell us what you have in mind">'+esc(enqForm.msg)+'</textarea></div>';
+    if(enqTried&&(!enqForm.name.trim()||!enqForm.phone.trim()))h+='<div class="err" role="alert">Please add your name and phone number so we can reply.</div>';
+    h+='<div class="acts"><button class="btn btn-gold" type="button" data-enqsend="1">Send enquiry</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'"><svg class="ico"><use href="#i-wa"/></svg>Or chat on WhatsApp</a></div>';
+  }
+  p.innerHTML=h;
+}
+function sendEnq(){
+  enqTried=true;
+  if(!enqForm.name.trim()||!enqForm.phone.trim()){renderEnq();var f=$(enqForm.name.trim()?"#enqPhone":"#enqName");if(f)f.focus();return}
+  var e={id:"e"+Date.now(),time:Date.now(),type:enqForm.type,name:enqForm.name.trim(),phone:enqForm.phone.trim(),email:enqForm.email.trim(),date:enqForm.date,guests:enqForm.guests,msg:enqForm.msg.trim(),status:"new"};
+  DB.enquiries.unshift(e);persist();
+  enqDone=e;enqForm.msg="";enqForm.date="";enqForm.guests="";
+  renderEnq();
+  var c=$("#enqPanel [data-close=enq]");if(c)c.focus();
+}
+
+/* ---------- ORDERS (shared floor screen + admin tab) ---------- */
+var ordF="all",ordS="active";
+function placeText(o){return o.loc==="restaurant"?"Restaurant · Table "+o.place:o.propName+" · Room "+o.place}
+function ordersHTML(){
+  var h='<div class="pillrow" role="group" aria-label="Location">'+[["all","All"],["restaurant","Restaurant"],["cav",propName("cav")],["ogh",propName("ogh")]].map(function(f){return '<button class="pill" type="button" data-of="'+f[0]+'" aria-pressed="'+(ordF===f[0])+'">'+esc(f[1])+'</button>'}).join("")+'</div>';
+  h+='<div class="pillrow" role="group" aria-label="Status">'+[["active","Active"],["completed","Completed"],["all","All"]].map(function(f){return '<button class="pill" type="button" data-os="'+f[0]+'" aria-pressed="'+(ordS===f[0])+'">'+esc(f[1])+'</button>'}).join("")+'</div>';
+  var list=DB.orders.filter(function(o){
+    if(ordF==="restaurant"&&o.loc!=="restaurant")return false;
+    if((ordF==="cav"||ordF==="ogh")&&o.prop!==ordF)return false;
+    if(ordS==="active"&&o.status==="completed")return false;
+    if(ordS==="completed"&&o.status!=="completed")return false;
+    return true;
+  });
+  if(!list.length)return h+'<div class="acard" style="text-align:center;color:var(--muted)">No orders here yet.</div>';
+  return h+'<div class="ords">'+list.map(function(o){
+    var acts="";
+    if(o.status==="new")acts+='<button class="btn btn-ghost" type="button" data-ost="'+o.id+'|served">Mark served</button>';
+    if(o.status!=="completed")acts+='<button class="btn btn-gold" type="button" data-ost="'+o.id+'|completed">Paid &amp; complete</button>';
+    else acts+='<button class="minibtn" type="button" data-ost="'+o.id+'|served">Reopen</button>';
+    return '<article class="ord'+(o.status==="completed"?' done':'')+'"><div class="top"><div><div class="no">No. '+pad(o.no)+'</div><div class="loc">'+esc(placeText(o))+'</div><div class="meta">'+esc(o.name)+' · '+esc(timeStr(o.time))+'</div></div><span class="stt '+o.status+'">'+esc(o.status==="new"?"New":(o.status==="served"?"Served":"Completed"))+'</span></div>'
+     +'<ul>'+o.items.map(function(l){return '<li><b>'+l.q+'×</b><span>'+esc(l.n)+(l.v?' ('+esc(l.v)+')':'')+(l.o&&l.o.length?'<small>'+esc(l.o.join(" · "))+'</small>':'')+(l.a?' '+AGE:'')+'</span></li>'}).join("")+'</ul>'
+     +(o.notes?'<div class="nt">'+esc(o.notes)+'</div>':'')
+     +'<div class="bot"><div><div class="tot">'+money(o.total)+'</div><div class="meta">'+esc(payLabel(o.pay))+'</div></div><div class="acts2">'+acts+'</div></div></article>';
+  }).join("")+'</div>';
+}
+function renderOrdersView(){$("#ordersMount").innerHTML=ordersHTML()}
+function setOrderStatus(id,st){var o=findOrder(id);if(!o)return;o.status=st;persist();if(view==="orders")renderOrdersView();else if(view==="admin")renderAdminBody()}
+function syncFromStore(){
+  try{
+    var r=localStorage.getItem(KEY);if(!r)return;
+    var o=JSON.parse(r),a=JSON.stringify(o.orders||[]),b=JSON.stringify(DB.orders);
+    if(a!==b){
+      DB.orders=o.orders||[];DB.seq=Math.max(DB.seq||0,o.seq||0);
+      if(view==="orders")renderOrdersView();else if(view==="admin"&&adm.in&&adm.tab==="orders")renderAdminBody();
+    }
+  }catch(e){}
+}
+
+/* ---------- ADMIN ---------- */
+var adm={in:false,tab:"orders",menu:"food",q:""};
+var ROLES=["Owner","Manager","Reception","Events coordinator","Floor screen (shared)"];
+var ATABS=[["orders","Orders"],["reports","Reports"],["menu","Menu & prices"],["specials","Specials"],["hero","Hero slides"],["places","Tables & rooms"],["staff","Staff & roles"],["enq","Enquiries"]];
+function renderAdmin(){
+  var m=$("#adminMount"),h="";
+  if(!adm.in){
+    m.innerHTML='<div class="acard login"><img src="img/logo.png" alt="ONE Restaurant | Lounge"><h1>Admin</h1><p class="s">Preview of the admin panel. Sign-in is not active in this preview, so any details will open it. Real accounts and roles come with the live build.</p><form id="loginForm"><div class="afield"><label class="alab" for="lgE">Email</label><input class="fi" id="lgE" type="email" autocomplete="username"></div><div class="afield"><label class="alab" for="lgP">Password</label><input class="fi" id="lgP" type="password" autocomplete="current-password"></div><button class="btn btn-gold" type="submit" style="width:100%">Sign in (preview)</button></form><p class="s" style="margin:16px 0 0"><a href="#home">Back to the website</a></p></div>';
+    return;
+  }
+  h+='<div class="abar"><div class="abar-in"><img src="img/logo.png" alt="ONE Restaurant | Lounge"><h1>Admin</h1><span class="sp1"></span><a class="btn btn-ghost" href="#orders">Orders screen</a><a class="btn btn-ghost" href="#home">View website</a><button class="btn btn-ghost" type="button" data-adm="signout">Sign out</button></div></div>';
+  h+='<div class="abody"><div class="atabs" role="tablist">'+ATABS.map(function(t){return '<button class="pill" type="button" data-at="'+t[0]+'" aria-pressed="'+(adm.tab===t[0])+'">'+esc(t[1])+'</button>'}).join("")+'</div><p class="prevnote">Preview: changes you make here show on the website in this browser straight away. In the live build they are saved for everyone.</p><div id="admBody" style="margin-top:16px"></div></div>';
+  m.innerHTML=h;
+  renderAdminBody();
+}
+function renderAdminBody(){
+  var b=$("#admBody");if(!b)return;
+  $$("[data-at]").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-at")===adm.tab)});
+  var f={orders:aOrders,reports:aReports,menu:aMenu,specials:aSpecials,hero:aHero,places:aPlaces,staff:aStaff,enq:aEnq}[adm.tab];
+  b.innerHTML=f();
+  if(adm.tab==="menu")renderAdmList();
+}
+function aOrders(){return ordersHTML()}
+function aReports(){
+  var O=DB.orders,total=0,by={restaurant:[0,0],cav:[0,0],ogh:[0,0]},pay={cash:0,card:0},items={};
+  O.forEach(function(o){
+    total+=o.total;var k=o.loc==="restaurant"?"restaurant":o.prop;if(by[k]){by[k][0]++;by[k][1]+=o.total}
+    pay[o.pay]=(pay[o.pay]||0)+o.total;
+    o.items.forEach(function(l){var n=l.n+(l.v?" ("+l.v+")":"");items[n]=(items[n]||0)+l.q});
+  });
+  var top=Object.keys(items).map(function(n){return [n,items[n]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,6),mx=top.length?top[0][1]:1;
+  var h='<div class="agrid"><div class="acard stat"><b>'+O.length+'</b><span>Orders</span></div><div class="acard stat"><b>'+money(total)+'</b><span>Sales (ZAR)</span></div><div class="acard stat"><b>'+money(O.length?Math.round(total/O.length):0)+'</b><span>Average order</span></div><div class="acard stat"><b>'+DB.enquiries.length+'</b><span>Enquiries</span></div></div>';
+  h+='<div class="agrid"><div class="acard"><h3>By location</h3><div class="bars">'+[["restaurant","Restaurant"],["cav",propName("cav")],["ogh",propName("ogh")]].map(function(r){return '<div><span>'+esc(r[1])+' · '+by[r[0]][0]+(by[r[0]][0]===1?' order':' orders')+'</span><b style="font-weight:500;color:var(--gold-hi)">'+money(by[r[0]][1])+'</b></div>'}).join("")+'</div></div>';
+  h+='<div class="acard"><h3>Payment</h3><div class="bars"><div><span>Cash</span><b style="font-weight:500;color:var(--gold-hi)">'+money(pay.cash||0)+'</b></div><div><span>Card (speedpoint)</span><b style="font-weight:500;color:var(--gold-hi)">'+money(pay.card||0)+'</b></div></div></div>';
+  h+='<div class="acard"><h3>Most ordered</h3>'+(top.length?'<div class="bars">'+top.map(function(t){return '<div><span>'+esc(t[0])+'</span><b style="font-weight:500">'+t[1]+'</b><i style="width:'+Math.max(4,Math.round(t[1]/mx*100))+'%"></i></div>'}).join("")+'</div>':'<p style="color:var(--muted)">Orders will appear here.</p>')+'</div></div>';
+  return h;
+}
+function aMenu(){
+  return '<div class="pillrow">'+[["food","Food"],["drinks","Drinks & bottles"],["cocktails","Cocktails & mocktails"]].map(function(t){return '<button class="pill" type="button" data-am="'+t[0]+'" aria-pressed="'+(adm.menu===t[0])+'">'+t[1]+'</button>'}).join("")+'</div><div class="afield" style="max-width:420px"><input class="fi" id="admQ" type="search" placeholder="Search items" value="'+esc(adm.q)+'" aria-label="Search items"></div><div class="acard"><div id="admList"></div></div>';
+}
+function renderAdmList(){
+  var q=adm.q.trim().toLowerCase(),h="";
+  LISTS[adm.menu].forEach(function(sec){
+    var rows=sec.rows.filter(function(r){return !q||(r.name+" "+sec.title).toLowerCase().indexOf(q)>-1});
+    if(!rows.length)return;
+    h+='<div class="msech">'+esc(sec.title)+'</div>';
+    rows.forEach(function(r){
+      r.vs.forEach(function(v,vi){
+        h+='<div class="mrow"><div class="nm">'+esc(r.name)+(v.label?'<small>'+esc(v.label)+'</small>':'')+'</div><input class="fi sm" type="number" min="0" step="1" value="'+ITEMS[v.k].price+'" data-pk="'+v.k+'" aria-label="Price for '+esc(r.name)+'">'+(vi===0?'<label><input type="checkbox" data-hk="'+r.id+'"'+(DB.hide[r.id]?'':' checked')+'> Available</label>':'<span></span>')+'</div>';
+      });
+    });
+  });
+  $("#admList").innerHTML=h||'<p style="color:var(--muted)">Nothing matches.</p>';
+}
+function aSpecials(){
+  var h='<div class="agrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))">'+(DB.specials.length?DB.specials.map(function(s){
+    return '<div class="acard"><h3>'+esc(s.title)+(s.sample?' <span class="tag soon" style="min-height:24px;font-size:.66rem">Sample</span>':'')+'</h3><p style="color:var(--muted);font-size:.88rem">'+esc(s.text)+'</p><p style="margin:8px 0;color:var(--gold-hi)">'+esc(s.price)+(s.was?' <s style="color:var(--muted)">'+esc(s.was)+'</s>':'')+(s.until?' · until '+esc(dateStr(s.until)):'')+'</p><div class="pillrow" style="margin:0"><label style="display:flex;gap:8px;align-items:center;min-height:38px"><input class="sw" type="checkbox" data-spa="'+s.id+'"'+(s.active!==false?' checked':'')+'> Showing on the website</label><button class="minibtn danger" type="button" data-spdel="'+s.id+'">Delete</button></div></div>';
+  }).join(""):'<div class="acard" style="color:var(--muted)">No specials yet.</div>')+'</div>';
+  h+='<div class="acard" style="margin-top:16px"><h2>Add a special</h2><div class="arow c2"><div class="afield"><label class="alab" for="spT">Title</label><input class="fi" id="spT"></div><div class="afield"><label class="alab" for="spPr">Price (e.g. R199)</label><input class="fi" id="spPr"></div></div><div class="afield"><label class="alab" for="spX">Description</label><textarea class="fi" id="spX" rows="2"></textarea></div><div class="arow c3"><div class="afield"><label class="alab" for="spW">Was (optional)</label><input class="fi" id="spW"></div><div class="afield"><label class="alab" for="spU">Valid until (optional)</label><input class="fi" id="spU" type="date"></div><div class="afield"><label class="alab" for="spI">Photo</label><select class="fi" id="spI">'+SPIMGS.map(function(i){return '<option value="'+i[0]+'">'+esc(i[1])+'</option>'}).join("")+'</select></div></div><label style="display:flex;gap:8px;align-items:center;margin-bottom:14px"><input class="sw" type="checkbox" id="spA"> Includes alcohol (shows the 18+ badge)</label><button class="btn btn-gold" type="button" data-adm="addsp">Add special</button></div>';
+  return h;
+}
+function aHero(){
+  return '<div class="acard"><h2>Hero slides</h2><p style="color:var(--muted);margin-bottom:14px;font-size:.9rem">The title and text that appear next to each photo as visitors scroll the home page.</p>'+HERO.map(function(h0,i){var d=heroData(i);
+    return '<div class="afield" style="padding-bottom:14px;border-bottom:1px solid var(--line-soft)"><span class="alab">'+(i+1)+' · '+esc(h0.tag)+'</span><div class="arow c2"><input class="fi" data-hero="'+i+'|t" value="'+esc(d.t)+'" aria-label="Title for slide '+(i+1)+'"><textarea class="fi" rows="2" data-hero="'+i+'|p" aria-label="Text for slide '+(i+1)+'">'+esc(d.p)+'</textarea></div></div>';
+  }).join("")+'<button class="minibtn" type="button" data-adm="herereset">Reset to defaults</button></div>';
+}
+function aPlaces(){
+  function box(label,attr,val,rows){return '<div class="afield"><label class="alab">'+label+'</label><textarea class="fi" rows="'+rows+'" data-pl="'+attr+'">'+esc(val)+'</textarea></div>'}
+  return '<div class="acard"><h2>Tables &amp; rooms</h2><p style="color:var(--muted);margin-bottom:14px;font-size:.9rem">Guests can only choose the numbers you list here. Use ranges and commas, for example <b>1-20</b> or <b>1-8, 10, 12A</b>.</p>'
+   +box("Restaurant tables","tables",DB.tables,2)+'<p class="meta" id="plc-tables" style="color:var(--muted);font-size:.82rem;margin:-6px 0 18px">'+tableList().length+' tables</p>'
+   +'<div class="arow c2"><div><div class="afield"><label class="alab">Property 1 name</label><input class="fi" data-pl="cav.name" value="'+esc(DB.props.cav.name)+'"></div>'+box("Rooms","cav.rooms",DB.props.cav.rooms,2)+'<p class="meta" id="plc-cav" style="color:var(--muted);font-size:.82rem;margin-top:-6px">'+roomList("cav").length+' rooms</p></div>'
+   +'<div><div class="afield"><label class="alab">Property 2 name</label><input class="fi" data-pl="ogh.name" value="'+esc(DB.props.ogh.name)+'"></div>'+box("Rooms","ogh.rooms",DB.props.ogh.rooms,2)+'<p class="meta" id="plc-ogh" style="color:var(--muted);font-size:.82rem;margin-top:-6px">'+roomList("ogh").length+' rooms</p></div></div></div>';
+}
+function aStaff(){
+  var h='<div class="acard"><h2>Staff &amp; roles</h2><div class="scrollx"><table class="atable"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead><tbody>'+DB.staff.map(function(s){
+    return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.email||"—")+'</td><td>'+(s.locked?'Owner':'<select class="fi sm" data-sr="'+s.id+'" aria-label="Role for '+esc(s.name)+'">'+ROLES.slice(1).map(function(r){return '<option'+(r===s.role?' selected':'')+'>'+esc(r)+'</option>'}).join("")+'</select>')+'</td><td>'+(s.locked?'':'<button class="minibtn danger" type="button" data-srdel="'+s.id+'">Remove</button>')+'</td></tr>';
+  }).join("")+'</tbody></table></div></div>';
+  h+='<div class="acard" style="margin-top:16px"><h2>Add a staff member</h2><div class="arow c3"><div class="afield"><label class="alab" for="stN">Name</label><input class="fi" id="stN"></div><div class="afield"><label class="alab" for="stE">Email</label><input class="fi" id="stE" type="email"></div><div class="afield"><label class="alab" for="stR">Role</label><select class="fi" id="stR">'+ROLES.slice(1).map(function(r){return '<option>'+esc(r)+'</option>'}).join("")+'</select></div></div><button class="btn btn-gold" type="button" data-adm="addstaff">Add staff member</button><p class="meta" style="margin-top:14px;color:var(--muted);font-size:.84rem">Managers handle orders, menus, prices, specials and enquiries. Reception handles enquiries and room orders. Events coordinators handle event enquiries and gallery content. The floor screen is a shared login for the Orders screen.</p></div>';
+  return h;
+}
+function aEnq(){
+  if(!DB.enquiries.length)return '<div class="acard" style="color:var(--muted);text-align:center">No enquiries yet. Send one from the website to see it here.</div>';
+  return '<div class="agrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">'+DB.enquiries.map(function(e){
+    return '<div class="acard"><h3>'+esc(e.type)+'</h3><p style="font-weight:500">'+esc(e.name)+' · '+esc(e.phone)+'</p><p style="color:var(--muted);font-size:.85rem">'+esc(e.email||"")+(e.date?' · '+esc(dateStr(e.date)):'')+(e.guests?' · '+esc(e.guests)+' guests':'')+'</p>'+(e.msg?'<p style="margin:8px 0">'+esc(e.msg)+'</p>':'')+'<p class="meta" style="color:var(--muted);font-size:.78rem;margin-bottom:10px">'+esc(timeStr(e.time))+'</p><div class="pillrow" style="margin:0"><select class="fi sm" style="width:auto" data-es="'+e.id+'" aria-label="Status">'+["new","replied","closed"].map(function(s){return '<option value="'+s+'"'+(e.status===s?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>'}).join("")+'</select><button class="minibtn danger" type="button" data-edel="'+e.id+'">Delete</button></div></div>';
+  }).join("")+'</div>';
+}
+
+/* ---------- HERO (six slides, each with its own information) ---------- */
+var HERO=[
+ {t:"Where luxury meets affordability.",p:"Breakfast from 7 AM, flame-grilled lunch and dinner, and a poolside lounge that keeps going after dark.",tag:"Restaurant & Lounge",href:"#restaurant",cta:"Explore the lounge",img:"v-dining.jpg",ar:1.49,alt:"The ONE dining room with ring pendant lights, palm-leaf wall panels, green banquettes and the bar behind"},
+ {t:"Poolside at dusk.",p:"Umbrellas, string lights and a waterfall pool. Stay for dinner, then stay for the late lounge.",tag:"Poolside & Lounge",href:"#restaurant",cta:"See the lounge",img:"v-poolside.jpg",ar:1.49,alt:"Guests on the poolside deck at dusk under Martell umbrellas, with the lounge lit behind"},
+ {t:"Stay with ONE.",p:"Cavendish Lodge and One Guest House, with food and drinks ordered straight to your room.",tag:"Accommodation",href:"#accommodation",cta:"Explore accommodation",img:"v-deckpool.jpg",ar:1.49,ph:true,alt:"Covered wicker lounge seating on the timber deck beside the pool and waterfall"},
+ {t:"Conferences and celebrations.",p:"Business meetings, birthdays, anniversaries, showers, graduations and proposals, hosted at ONE.",tag:"Conference & Events",href:"#events",cta:"Plan your event",img:"v-barhall.jpg",ar:1.49,ph:true,alt:"The ONE restaurant floor and bar with gold-backlit counter and tan bar stools"},
+ {t:"The stage is set.",p:"A DJ stage above the pool terrace, a blue-lit pool and a lounge that glows after dark.",tag:"Entertainment",href:"#entertainment",cta:"See entertainment",img:"dj-booth.jpg",ar:1.5,alt:"DJ booth on a raised stage overlooking the pool terrace"},
+ {t:"On the menu right now.",p:"Offers from the kitchen and the bar, posted by the ONE team.",tag:"Specials & Promotions",href:"#specials",cta:"See the specials",img:"burger-wide.jpg",ar:1.5,alt:"Gourmet burger with fries and onion rings on a wooden table"}
+];
+var N=HERO.length,slides=[],bds=[],infos=[],dots=[];
+function pad2(n){return ("0"+n).slice(-2)}
+function heroData(i){var d=DB.hero[i]||{};return {t:(d.t&&d.t.trim())||HERO[i].t,p:(d.p&&d.p.trim())||HERO[i].p}}
+function titleHTML(t){t=String(t).trim();var m=t.match(/^(.*\s)(\S+)$/);return m?esc(m[1])+"<em>"+esc(m[2])+"</em>":esc(t)}
+function infosHTML(){
+  return HERO.map(function(h,i){
+    var d=heroData(i),num=pad2(i+1)+" / "+pad2(N);
+    var h0='<p class="eyebrow"><span class="n">'+num+'</span> · '+esc(h.tag)+(i===0?'<span class="xs"> · Glenwood, Durban</span>':'')+'</p>';
+    var tt=i===0?'<h1>'+titleHTML(d.t)+'</h1>':'<h2>'+titleHTML(d.t)+'</h2>';
+    var chips=i===0?'<div class="chips"><span class="chip"><svg class="ico"><use href="#i-pin"/></svg>70 Alan Paton Rd, Glenwood</span><span class="chip"><svg class="ico" style="fill:var(--gold);stroke:none"><use href="#i-star"/></svg>4.2 rating</span></div>':'';
+    var cta=i===0?'<div class="cta-row"><a class="btn btn-gold" href="#menu">Menu to Order</a><a class="btn btn-ghost" href="'+h.href+'">'+esc(h.cta)+'</a></div>':'<div class="cta-row"><a class="btn btn-gold" href="'+h.href+'">'+esc(h.cta)+'</a></div>';
+    return '<article class="info">'+h0+tt+'<p class="lead">'+esc(d.p)+'</p>'+chips+cta+'</article>';
+  }).join("");
+}
+function renderHeroInfos(){$("#infos").innerHTML=infosHTML();infos=$$(".info")}
+function renderHero(){
+  $("#bds").innerHTML=HERO.map(function(h){return '<div class="bd"><img src="img/'+h.img+'" alt="" aria-hidden="true"></div>'}).join("");
+  $("#deck").innerHTML=HERO.map(function(h,i){return '<figure class="slide" style="--ar:'+h.ar+'"><img src="img/'+h.img+'" alt="'+esc(h.alt)+'"'+(i===0?' fetchpriority="high"':'')+'>'+'</figure>'}).join("");
+  $("#dots").innerHTML=HERO.map(function(h,i){return '<button class="dot" type="button" data-dot="'+i+'" aria-label="'+esc(h.tag)+'"><i></i></button>'}).join("");
+  slides=$$(".slide");bds=$$(".bd");dots=$$(".dot");
+  renderHeroInfos();
+}
+
+/* ---------- reveal ---------- */
+var io=null;
+if("IntersectionObserver" in window){io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"})}
+function observe(r){$$(".rv:not(.in)",r||document).forEach(function(el){if(io)io.observe(el);else el.classList.add("in")})}
+
+/* ---------- layers (sheets, modal, lightbox, mobile nav) ---------- */
+var mnav=$("#mnav"),burger=$("#burger");
+function topLayer(){var ids=["lb","opt","enq","sheet"];for(var i=0;i<ids.length;i++){var el=$("#"+ids[i]);if(el&&!el.hidden)return el}return null}
+function syncLock(){document.body.style.overflow=(topLayer()||!mnav.hidden)?"hidden":""}
+function closeLayer(id){
+  var el=$("#"+id);el.hidden=true;syncLock();
+  if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus();
+}
+function closeMobileNav(){mnav.hidden=true;burger.setAttribute("aria-expanded","false");syncLock()}
+burger.addEventListener("click",function(){mnav.hidden=false;burger.setAttribute("aria-expanded","true");syncLock();$("#mclose").focus()});
+$("#mclose").addEventListener("click",closeMobileNav);
+
+/* lightbox */
+var lbList=[],lbI=0;
+function showLB(){var f=lbList[lbI];if(!f)return;var im=$("img",f);$("#lbImg").src=im.getAttribute("src");$("#lbImg").alt=im.alt;$("#lbCap").textContent=im.alt+" · "+(lbI+1)+" / "+lbList.length}
+function openLB(f){
+  lbList=$$("#galMount figure").filter(function(x){return !x.hidden});
+  lbI=Math.max(0,lbList.indexOf(f));showLB();
+  lastFocus=document.activeElement;$("#lb").hidden=false;syncLock();$("#lb [data-lb=close]").focus();
+}
+function stepLB(d){lbI=(lbI+d+lbList.length)%lbList.length;showLB()}
+
+/* ---------- ROUTING ---------- */
+var PAGES=["home","restaurant","accommodation","events","entertainment","specials","menu","admin","orders"];
+var view="home";
 function route(){
   var h=location.hash.replace("#","");
+  if(PAGES.indexOf(h)<0)h="home";
+  ["sheet","enq","opt","lb"].forEach(function(id){$("#"+id).hidden=true});
   closeMobileNav();
-  if(h==="menu"){
-    var changed=showView("menu");
-    if(changed||!$("#mpanel").innerHTML){setMenu(state.menu,true)}
-    refreshBars();
-  }else{
-    var changed2=showView("home");
-    if(SECTIONS.indexOf(h)>-1){
-      var el=document.getElementById(h);
-      if(el)requestAnimationFrame(function(){el.scrollIntoView({behavior:changed2?"auto":"smooth",block:"start"})});
-    }else if(changed2===false&&h==="home"){window.scrollTo({top:0,behavior:"smooth"})}
-    frame();
-  }
+  var changed=h!==view;
+  PAGES.forEach(function(p){$("#view-"+p).hidden=(p!==h)});
+  view=h;root.setAttribute("data-view",h);
+  $$("[data-nav]").forEach(function(a){a.setAttribute("aria-current",a.getAttribute("data-nav")===h?"page":"false")});
+  if(changed)window.scrollTo({top:0,behavior:"instant"});
+  if(h==="menu"){setMenu(state.menu,true);refreshBars()}
+  if(h==="home")renderTeaser();
+  if(h==="specials")renderSpecials();
+  if(h==="admin")renderAdmin();
+  if(h==="orders")renderOrdersView();
+  observe();
+  requestAnimationFrame(frame);
 }
 window.addEventListener("hashchange",route);
 
-/* mobile nav */
-var mnav=$("#mnav"),burger=$("#burger");
-function closeMobileNav(){mnav.hidden=true;burger.setAttribute("aria-expanded","false");document.body.style.overflow=$("#sheet").hidden?"":"hidden"}
-burger.addEventListener("click",function(){mnav.hidden=false;burger.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";$("#mclose").focus()});
-$("#mclose").addEventListener("click",closeMobileNav);
-
 /* ---------- EVENTS ---------- */
 document.addEventListener("click",function(e){
-  var go=e.target.closest("[data-go]");
+  var t=e.target;
+  var c=t.closest("[data-close]");
+  if(c){closeLayer(c.getAttribute("data-close"));return}
+  var en=t.closest("[data-enq]");
+  if(en){openEnq(en.getAttribute("data-enq"));return}
+  if(t.closest("[data-enqsend]")){sendEnq();return}
+  var lb=t.closest("[data-lb]");
+  if(lb){var w0=lb.getAttribute("data-lb");if(w0==="close")closeLayer("lb");else stepLB(w0==="next"?1:-1);return}
+  var fig=t.closest("#galMount figure");
+  if(fig){openLB(fig);return}
+  var dot=t.closest("[data-dot]");
+  if(dot){
+    var i=+dot.getAttribute("data-dot"),hero=$("#hero"),total=hero.offsetHeight-window.innerHeight;
+    var top=hero.getBoundingClientRect().top+(window.pageYOffset||0);
+    window.scrollTo({top:top+total*(i/(N-1)),behavior:"smooth"});return;
+  }
+  var pr=t.closest("[data-preset]");
+  if(pr){var pp=pr.getAttribute("data-preset").split("|");if(pp[0])slip.loc=pp[0];if(pp[1]){slip.prop=pp[1];slip.room=""}persist()}
+  var go=t.closest("[data-go]");
   if(go){var p=go.getAttribute("data-go").split("|");state.menu=p[0];state.cat=p[1];state.q="";$("#q").value=""}
-  var a=e.target.closest("[data-act]");
-  if(a){change(a.getAttribute("data-key"),a.getAttribute("data-act")==="inc"?1:-1);return}
-  var pill=e.target.closest(".pill");
-  if(pill){state.cat=pill.getAttribute("data-cat");renderPills();renderMenu();return}
-  var tab=e.target.closest("[data-menu]");
+  var a=t.closest("[data-act]");
+  if(a){
+    var act=a.getAttribute("data-act"),k=a.getAttribute("data-k"),ln=a.getAttribute("data-line");
+    if(act==="opt")openOpt(k);
+    else if(act==="inc")changeSimple(k,1);
+    else if(act==="dec")changeSimple(k,-1);
+    else if(act==="linc")changeLine(ln,1);
+    else if(act==="ldec")changeLine(ln,-1);
+    return;
+  }
+  var oq=t.closest("[data-oq]");
+  if(oq){optState.q=clamp(optState.q+(+oq.getAttribute("data-oq")),1,99);syncOpt();return}
+  if(t.closest("#optAdd")){confirmOpt();return}
+  var cat=t.closest("[data-cat]");
+  if(cat){state.cat=cat.getAttribute("data-cat");renderPills();renderMenu();return}
+  var tab=t.closest("[data-menu]");
   if(tab){setMenu(tab.getAttribute("data-menu"));return}
-  var sh=e.target.closest("[data-sheet]");
+  var gf=t.closest("[data-gf]");
+  if(gf){galCat=gf.getAttribute("data-gf");$$("[data-gf]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-gf")===galCat)});$$("#galMount figure").forEach(function(f){f.hidden=!(galCat==="all"||f.getAttribute("data-g")===galCat)});return}
+  var sh=t.closest("[data-sheet]");
   if(sh){
     var w=sh.getAttribute("data-sheet");
-    if(w==="close")closeSheet();
-    else if(w==="show"){sheetMode="show";renderSheet();var c=$("#panel [data-sheet=close]");if(c)c.focus()}
-    else if(w==="edit"){sheetMode="edit";renderSheet();var c2=$("#panel [data-sheet=close]");if(c2)c2.focus()}
+    if(w==="send")sendOrder();
+    else if(w==="new"){sheetMode="edit";closeLayer("sheet")}
+    else if(w==="last"){sheetMode="last";renderSheet();var c1=$("#panel [data-close=sheet]");if(c1)c1.focus()}
     else if(w==="clear"){
       if(!clearArm){clearArm=true;renderSheet(true);clearTimeout(clearT);clearT=setTimeout(function(){clearArm=false;if(!$("#sheet").hidden&&sheetMode==="edit")renderSheet(true)},3000)}
-      else{
-        Object.keys(cart).forEach(function(k){delete cart[k];$$('[data-ctl="'+k+'"]').forEach(function(el){el.innerHTML=ctl(k)})});
-        slip.notes="";clearArm=false;refreshBars();save();renderSheet();toast("Order cleared");
-      }
+      else{clearCart();clearArm=false;renderSheet();toast("Order cleared")}
     }
     return;
   }
-  if(e.target.closest("#scrim")){closeSheet();return}
+  var lc=t.closest("[data-loc]");
+  if(lc){slip.loc=lc.getAttribute("data-loc");persist();renderSheet(true);return}
+  var pc=t.closest("[data-prop]");
+  if(pc){slip.prop=pc.getAttribute("data-prop");if(roomList(slip.prop).indexOf(slip.room)<0)slip.room="";persist();renderSheet(true);return}
+  var py=t.closest("[data-pay]");
+  if(py){slip.pay=py.getAttribute("data-pay");persist();renderSheet(true);return}
+  var of=t.closest("[data-of]");
+  if(of){ordF=of.getAttribute("data-of");if(view==="orders")renderOrdersView();else renderAdminBody();return}
+  var os=t.closest("[data-os]");
+  if(os){ordS=os.getAttribute("data-os");if(view==="orders")renderOrdersView();else renderAdminBody();return}
+  var ost=t.closest("[data-ost]");
+  if(ost){var pr2=ost.getAttribute("data-ost").split("|");setOrderStatus(pr2[0],pr2[1]);return}
+  var at=t.closest("[data-at]");
+  if(at){adm.tab=at.getAttribute("data-at");renderAdminBody();return}
+  var am=t.closest("[data-am]");
+  if(am){adm.menu=am.getAttribute("data-am");adm.q="";renderAdminBody();return}
+  var ad=t.closest("[data-adm]");
+  if(ad){
+    var x=ad.getAttribute("data-adm");
+    if(x==="signout"){adm.in=false;renderAdmin()}
+    else if(x==="addsp"){
+      var ti=$("#spT").value.trim();if(!ti){toast("Add a title first");$("#spT").focus();return}
+      DB.specials.unshift({id:"sp"+Date.now(),title:ti,text:$("#spX").value.trim(),price:$("#spPr").value.trim(),was:$("#spW").value.trim(),until:$("#spU").value,img:$("#spI").value,alc:$("#spA").checked,active:true});
+      persist();renderAdminBody();toast("Special added");
+    }
+    else if(x==="herereset"){DB.hero={};persist();renderHeroInfos();renderAdminBody();toast("Hero text reset")}
+    else if(x==="addstaff"){
+      var nm=$("#stN").value.trim();if(!nm){toast("Add a name first");$("#stN").focus();return}
+      DB.staff.push({id:"st"+Date.now(),name:nm,email:$("#stE").value.trim(),role:$("#stR").value});persist();renderAdminBody();toast("Staff member added");
+    }
+    return;
+  }
+  var sd=t.closest("[data-spdel]");
+  if(sd){var id1=sd.getAttribute("data-spdel");DB.specials=DB.specials.filter(function(s){return s.id!==id1});persist();renderAdminBody();return}
+  var rd=t.closest("[data-srdel]");
+  if(rd){var id2=rd.getAttribute("data-srdel");DB.staff=DB.staff.filter(function(s){return s.id!==id2});persist();renderAdminBody();return}
+  var ed=t.closest("[data-edel]");
+  if(ed){var id3=ed.getAttribute("data-edel");DB.enquiries=DB.enquiries.filter(function(s){return s.id!==id3});persist();renderAdminBody();return}
+  var cp=t.closest("[data-copy]");
+  if(cp){
+    var txt=cp.getAttribute("data-copy");
+    try{navigator.clipboard.writeText(txt).then(function(){toast("Number copied")},function(){toast("Number: "+txt)})}catch(er){toast("Number: "+txt)}
+    return;
+  }
 });
 $("#openSlip").addEventListener("click",function(){openSheet("edit")});
 $("#navSlip").addEventListener("click",function(){openSheet("edit")});
-$("#q").addEventListener("input",function(e){state.q=e.target.value;renderMenu()});
 $("#qclear").addEventListener("click",function(){state.q="";$("#q").value="";renderMenu();$("#q").focus()});
+
 document.addEventListener("input",function(e){
-  if(e.target.id==="slipTable"){slip.table=e.target.value.slice(0,8);save();var l=$("#waLink");if(l)l.href="https://wa.me/"+WA+"?text="+encodeURIComponent(waText())}
-  if(e.target.id==="slipNotes"){slip.notes=e.target.value;save();var l2=$("#waLink");if(l2)l2.href="https://wa.me/"+WA+"?text="+encodeURIComponent(waText())}
+  var t=e.target;
+  if(t.id==="q"){state.q=t.value;renderMenu();return}
+  if(t.id==="slipName"){slip.name=t.value.slice(0,40);persist();return}
+  if(t.id==="slipNotes"){slip.notes=t.value;persist();return}
+  if(t.id==="admQ"){adm.q=t.value;renderAdmList();return}
+  if(t.hasAttribute&&t.hasAttribute("data-ef")){enqForm[t.getAttribute("data-ef")]=t.value;return}
+  if(t.hasAttribute&&t.hasAttribute("data-hero")){
+    var p=t.getAttribute("data-hero").split("|"),i=+p[0];
+    DB.hero[i]=DB.hero[i]||{};DB.hero[i][p[1]]=t.value;persist();renderHeroInfos();return;
+  }
+  if(t.hasAttribute&&t.hasAttribute("data-pl")){
+    var key=t.getAttribute("data-pl");
+    if(key==="tables"){DB.tables=t.value;var c0=$("#plc-tables");if(c0)c0.textContent=tableList().length+" tables"}
+    else{
+      var q=key.split("."),pk=q[0],fld=q[1];DB.props[pk][fld]=t.value;
+      if(fld==="rooms"){var c1=$("#plc-"+pk);if(c1)c1.textContent=roomList(pk).length+" rooms"}
+      else renderStays();
+    }
+    persist();
+  }
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.id==="slipTable"){slip.table=t.value;persist();return}
+  if(t.id==="slipRoom"){slip.room=t.value;persist();return}
+  if(t.hasAttribute&&t.hasAttribute("data-og")){pickOpt(t);return}
+  if(t.hasAttribute&&t.hasAttribute("data-ef")){enqForm[t.getAttribute("data-ef")]=t.value;return}
+  if(t.hasAttribute&&t.hasAttribute("data-pk")){
+    var k=t.getAttribute("data-pk"),v=parseFloat(t.value);
+    if(isFinite(v)&&v>=0){if(v===ITEMS[k].base)delete DB.price[k];else DB.price[k]=v;applyPrices();persist();toast("Price saved")}
+    return;
+  }
+  if(t.hasAttribute&&t.hasAttribute("data-hk")){var id=t.getAttribute("data-hk");if(t.checked)delete DB.hide[id];else DB.hide[id]=true;persist();toast(t.checked?"Item available":"Item hidden from the menu");return}
+  if(t.hasAttribute&&t.hasAttribute("data-spa")){var sid=t.getAttribute("data-spa");DB.specials.forEach(function(s){if(s.id===sid)s.active=t.checked});persist();return}
+  if(t.hasAttribute&&t.hasAttribute("data-sr")){var rid=t.getAttribute("data-sr");DB.staff.forEach(function(s){if(s.id===rid)s.role=t.value});persist();return}
+  if(t.hasAttribute&&t.hasAttribute("data-es")){var eid=t.getAttribute("data-es");DB.enquiries.forEach(function(s){if(s.id===eid)s.status=t.value});persist();return}
+});
+document.addEventListener("submit",function(e){
+  if(e.target.id==="loginForm"){e.preventDefault();adm.in=true;renderAdmin()}
 });
 document.addEventListener("keydown",function(e){
+  var top=topLayer();
   if(e.key==="Escape"){
-    if(!$("#sheet").hidden){closeSheet();return}
+    if(top){closeLayer(top.id);return}
     if(!mnav.hidden){closeMobileNav();return}
   }
-  if(e.key==="Tab"&&!$("#sheet").hidden){
-    var f=$$("#panel button,#panel input,#panel textarea,#panel a[href]").filter(function(x){return !x.disabled&&x.offsetParent!==null});
+  if(top&&top.id==="lb"){
+    if(e.key==="ArrowRight")stepLB(1);
+    if(e.key==="ArrowLeft")stepLB(-1);
+  }
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("#galMount figure")){e.preventDefault();openLB(e.target);return}
+  if(e.key==="Tab"&&top){
+    var f=$$("button,input,textarea,select,a[href]",top).filter(function(x){return !x.disabled&&x.offsetParent!==null});
     if(!f.length)return;var first=f[0],last=f[f.length-1];
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
   }
 });
 
-/* phone copy */
-$("#copyPhone").addEventListener("click",function(){
-  var txt="065 079 3825",node=$("#phoneTxt");
-  function sel(){var r=document.createRange();r.selectNodeContents(node);var s=window.getSelection();s.removeAllRanges();s.addRange(r);toast("Number selected")}
-  try{navigator.clipboard.writeText(txt).then(function(){toast("Number copied")},sel)}catch(e){sel()}
-});
-
-/* today's hours */
-(function(){
-  var d="";try{d=new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:"Africa/Johannesburg"}).format(new Date())}catch(e){}
-  $$(".hours tr").forEach(function(tr){if(tr.getAttribute("data-day")===d)tr.classList.add("today")});
-})();
-
 /* ---------- SCROLL ENGINE ---------- */
-var hero=$("#hero"),slides=$$(".slide"),bds=$$(".bd"),caps=$$(".cap"),dots=$$(".dot"),copy=$("#heroCopy"),cue=$("#cue"),navEl=$("#nav");
-var N=slides.length,ticking=false;
+var navEl=$("#nav"),ticking=false;
 function heroFrame(){
-  var r=hero.getBoundingClientRect(),vh=window.innerHeight,vw=window.innerWidth;
+  var hero=$("#hero"),r=hero.getBoundingClientRect(),vh=window.innerHeight,vw=window.innerWidth;
   var total=Math.max(1,hero.offsetHeight-vh);
-  var t=clamp(-r.top/total);
-  var s=t*(N-1),i0=Math.floor(s),f=s-i0,sE;
+  var tt=clamp(-r.top/total);
+  var s=tt*(N-1),i0=Math.floor(s),f=s-i0,sE;
   if(i0>=N-1)sE=N-1;else sE=i0+smooth(clamp((f-.2)/.6));
-  var wide=vw>=1100,intro=1-clamp(sE/.6);
-  var dx=wide?vw*.18*intro:0,dy=wide?0:-vh*.16*intro;
+  var wide=vw>=1100;
+  var dx=wide?vw*.19:0,dy=wide?0:-vh*.17;
+  var sw=slides[0]?slides[0].offsetWidth:vw*.5,stride=sw+(wide?vw*.03:vw*.04);
   slides.forEach(function(el,i){
-    var d=i-sE,dir=i%2?1:-1,z,x,ry,o;
-    if(d>=0){z=-d*900;x=dir*d*vw*.06;ry=-dir*d*12;o=clamp(1-d*.9)}
-    else{z=-d*800;x=dir*d*vw*.05;ry=-dir*d*8;o=clamp(1+d*1.9)}
+    var d=i-sE,o=d>=0?clamp(1.55-d*.55):clamp(1+d*1.35);
     el.style.opacity=o.toFixed(3);
     el.style.visibility=o<.01?"hidden":"visible";
-    el.style.transform="translate3d("+(x+dx).toFixed(1)+"px,"+dy.toFixed(1)+"px,"+z.toFixed(1)+"px) rotateY("+ry.toFixed(2)+"deg)";
+    el.style.transform="translate3d("+(d*stride+dx).toFixed(1)+"px,"+dy.toFixed(1)+"px,0)";
   });
   bds.forEach(function(el,i){
     var d=Math.abs(i-sE);el.style.opacity=clamp(1-d*1.15).toFixed(3);
     el.style.transform="translate3d(0,"+((i-sE)*-2).toFixed(2)+"%,0)";
   });
-  var co=1-clamp(sE/.3);
-  copy.style.opacity=co.toFixed(3);copy.style.visibility=co<.02?"hidden":"visible";
-  copy.style.transform="translate3d(0,"+(-24*(1-co)).toFixed(1)+"px,0)";
-  var cs=clamp((sE-.35)/.3);
-  caps.forEach(function(el,i){var d=Math.abs(i-sE);el.style.opacity=(clamp(1-d*2.4)*cs).toFixed(3)});
-  cue.style.opacity=(1-clamp(sE/.15)).toFixed(3);
+  infos.forEach(function(el,i){
+    var d=Math.abs(i-sE),o=clamp(1-d*2.4);
+    el.style.opacity=o.toFixed(3);
+    el.style.visibility=o<.02?"hidden":"visible";
+    el.style.transform="translate3d(0,"+((i-sE)*30).toFixed(1)+"px,0)";
+  });
+  $("#cue").style.opacity=(1-clamp(sE/.15)).toFixed(3);
   var cur=Math.round(sE);
   dots.forEach(function(el,i){el.setAttribute("aria-current",i===cur?"true":"false")});
 }
 function parallax(){
   var vh=window.innerHeight;
   $$("[data-px]").forEach(function(el){
-    var r=el.parentElement.getBoundingClientRect();
+    var par=el.parentElement;
+    if(!par.offsetWidth&&!par.offsetHeight)return;
+    var r=par.getBoundingClientRect();
     if(r.bottom<-200||r.top>vh+200)return;
     var k=parseFloat(el.getAttribute("data-px"))||.06;
     var off=((r.top+r.height/2)-vh/2)*-k;
-    el.style.transform="translate3d(0,"+off.toFixed(1)+"px,0) scale("+(el.classList.contains("space")||el.closest(".space")?1.14:1.22)+")";
+    el.style.transform="translate3d(0,"+off.toFixed(1)+"px,0) scale("+(el.closest(".space")?1.14:1.22)+")";
   });
 }
 function frame(){
   ticking=false;
   if(view==="home"){
-    heroFrame();parallax();
+    heroFrame();
     var y=window.pageYOffset||document.documentElement.scrollTop||0;
-    navEl.classList.toggle("solid",y>40||hero.getBoundingClientRect().top<-40);
+    navEl.classList.toggle("solid",y>40||$("#hero").getBoundingClientRect().top<-40);
   }
+  if(view!=="menu"&&view!=="admin"&&view!=="orders")parallax();
 }
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 document.addEventListener("scroll",onScroll,{passive:true,capture:true});
 window.addEventListener("resize",onScroll);
-dots.forEach(function(el,i){el.addEventListener("click",function(){
-  var total=hero.offsetHeight-window.innerHeight;
-  var top=hero.getBoundingClientRect().top+(window.pageYOffset||0);
-  window.scrollTo({top:top+total*(i/(N-1)),behavior:"smooth"});
-})});
+window.addEventListener("storage",syncFromStore);
+setInterval(syncFromStore,2500);
 
-/* reveal */
-if("IntersectionObserver" in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
-  $$(".rv").forEach(function(el){io.observe(el)});
-}else{$$(".rv").forEach(function(el){el.classList.add("in")})}
-
-/* boot */
-load();refreshBars();setMenu("food");
-root.setAttribute("data-view","home");
+/* ---------- BOOT ---------- */
+loadDB();applyPrices();
+renderHero();renderStatic();refreshBars();setMenu("food");
 route();frame();
 setTimeout(frame,300);
 })();
+
 </script>
 
 </body></html>
